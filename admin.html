@@ -5,7 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
 <title>Dashboard – NJ Designer House</title>
-<script src="https://jsdelivr.net"></script>
+<script>document.write('<scr'+'ipt src="https://'+'cdn.jsdelivr.net'+'/npm/@supabase/supabase-js@2"></scr'+'ipt>');</script>
+
 <style>
 :root{--bg:#f1f4fb;--sf:#fff;--ink:#151a33;--mu:#5d6384;--ln:#e1e5f2;--bl:#1d5bbf;--rd:#e5282e;--ok:#17803d;--wn:#b45309;--sh:0 8px 24px -14px rgba(20,30,80,.35);color-scheme:light dark}
 @media(prefers-color-scheme:dark){:root{--bg:#0a0f26;--sf:#151a33;--ink:#f3f1ea;--mu:#a4a9c9;--ln:#272d57;--bl:#6ea0ff;--rd:#ff6b70;--ok:#4ade80;--wn:#fbbf24;--sh:0 8px 24px -14px #000}}
@@ -143,4 +144,225 @@ main{padding:22px 26px 60px;min-width:0}
       </div>
       <div class="dg" id="dlist">Loading designs...</div>
     </div>
+        <div id="v-shop" class="hid">
+      <div class="box">
+        <h2>Shop Details &amp; WhatsApp</h2><p class="sb">Changes update immediately on your live website</p>
+        <div class="f">
+          <div><label>WhatsApp Number (with 91)</label><input id="sh-wa" placeholder="917778889888"></div>
+          <div><label>Shop Address</label><textarea id="sh-addr" rows="3"></textarea></div>
+        </div>
+        <button id="sh-save">Save Shop Details</button>
+      </div>
+    </div>
+  </main>
+</div>
+<div id="msg"></div>
+
+<script>
+const SB_URL = 'https://' + 'vangodyhlrpjyiywbrsr' + '.supabase.co';
+const SB_KEY = 'sb_publishable_HwVnz5g4FqAlP6eYUIloXw_z1IgQeno';
+const sb = window.supabase.createClient(SB_URL, SB_KEY);
+
+const $ = id => document.getElementById(id);
+const toast = t => { const m = $('msg'); m.textContent = t; m.style.display = 'block'; clearTimeout(m._t); m._t = setTimeout(() => m.style.display = 'none', 3200); };
+
+$('sp').onclick = () => { const p = $('pw'); p.type = p.type === 'password' ? 'text' : 'password'; $('sp').textContent = p.type === 'password' ? 'Show' : 'Hide'; };
+$('bg').onclick = () => $('side').classList.toggle('open');
+
+$('nav').onclick = e => {
+  const b = e.target.closest('button'); if (!b) return;
+  document.querySelectorAll('#nav button').forEach(x => x.classList.remove('on'));
+  b.classList.add('on');
+  ['dash','stock','add','des','shop'].forEach(v => $('v-' + v).classList.toggle('hid', v !== b.dataset.v));
+  $('ttl').textContent = b.textContent.replace(/^[^\w]+/, '');
+  $('side').classList.remove('open');
+};
+
+async function initAuth() {
+  const { data: { session } } = await sb.auth.getSession();
+  if (session) showApp(session.user);
+  else { $('login').classList.remove('hid'); $('app').classList.add('hid'); }
+}
+
+$('li').onclick = async () => {
+  const email = $('em').value.trim(), password = $('pw').value;
+  if (!email || !password) return toast('Enter email and password');
+  $('li').disabled = true;
+  const { data, error } = await sb.auth.signInWithPassword({ email, password });
+  $('li').disabled = false;
+  if (error) return toast(error.message);
+  showApp(data.user);
+};
+
+$('forgot').onclick = async () => {
+  const email = $('em').value.trim();
+  if (!email) return toast('Enter your email first');
+  const { error } = await sb.auth.resetPasswordForEmail(email, { redirectTo: window.location.href });
+  toast(error ? error.message : 'Password reset link sent to your email!');
+};
+
+$('out').onclick = async () => {
+  await sb.auth.signOut();
+  location.reload();
+};
+
+async function showApp(user) {
+  $('login').classList.add('hid');
+  $('app').classList.remove('hid');
+  $('who').textContent = user.email;
+  await loadAll();
+}
+
+function getImgUrl(path) {
+  if (!path) return '';
+  if (path.startsWith('http')) return path;
+  if (path.startsWith('images/')) return '/' + path;
+  const { data } = sb.storage.from('product-images').getPublicUrl(path);
+  return data.publicUrl;
+}
+
+async function loadAll() {
+  const { data: prods } = await sb.from('products').select('*').order('sort', { ascending: true });
+  const products = prods || [];
+  $('st-p').textContent = products.length;
+  let totalStock = 0, alertsHtml = '';
+
+  $('plist').innerHTML = products.map(p => {
+    const s = p.stock || { S:0, M:0, L:0, XL:0, XXL:0 };
+    Object.entries(s).forEach(([sz, q]) => {
+      totalStock += Number(q || 0);
+      if (Number(q) <= 2) alertsHtml += `<div class="li"><span><b>${p.name}</b> (Size ${sz})</span><span class="tag ${q==0?'out':'low'}">${q==0?'Out of stock':q+' left'}</span></div>`;
+    });
+    const img = getImgUrl(p.image);
+    return `<div class="pc" data-id="${p.id}">
+      <div class="im" style="background-image:url('${img}')">${img?'':'No Image'}</div>
+      <div class="bd">
+        <div class="hd"><input class="p-name" value="${p.name}"><span class="tag ${p.active?'ok':'out'}">${p.active?'Active':'Hidden'}</span></div>
+        <div class="two2">
+          <div><label>Price (₹)</label><input class="p-price" type="number" value="${p.price}"></div>
+          <div><label>MRP (₹)</label><input class="p-mrp" type="number" value="${p.mrp}"></div>
+        </div>
+        <div class="sz">
+          ${['S','M','L','XL','XXL'].map(sz => `<div><label>${sz}</label><input class="p-sz" data-sz="${sz}" type="number" value="${s[sz]??0}"></div>`).join('')}
+        </div>
+        <div class="ac">
+          <button onclick="saveProd(${p.id}, this)">Save</button>
+          <button class="g" onclick="toggleProd(${p.id}, ${!p.active})">${p.active?'Hide':'Show'}</button>
+          <button class="r" onclick="delProd(${p.id})">Delete</button>
+        </div>
+      </div>
+    </div>`;
+  }).join('') || '<p>No products found.</p>';
+
+  $('st-s').textContent = totalStock;
+  $('alerts').innerHTML = alertsHtml || '<p class="ok">All sizes are well stocked!</p>';
+
+  const { data: des } = await sb.from('designs').select('*').order('id', { ascending: false });
+  const designs = des || [];
+  $('st-d').textContent = designs.length;
+  $('dlist').innerHTML = designs.map(d => {
+    const img = getImgUrl(d.image || d.url);
+    return `<div class="dc"><img src="${img}" alt=""><p><b>${d.title || d.name || 'Design'}</b></p><button class="r" style="width:calc(100% - 20px)" onclick="delDesign(${d.id})">Delete</button></div>`;
+  }).join('') || '<p>No designs uploaded yet.</p>';
+
+  const { data: sets } = await sb.from('settings').select('*');
+  (sets || []).forEach(r => {
+    if (r.key === 'wa') $('sh-wa').value = r.value;
+    if (r.key === 'addr') $('sh-addr').value = r.value;
+  });
+}
+
+async function saveProd(id, btn) {
+  const card = btn.closest('.pc');
+  const stock = {};
+  card.querySelectorAll('.p-sz').forEach(i => stock[i.dataset.sz] = Number(i.value || 0));
+  btn.disabled = true;
+  const { error } = await sb.from('products').update({
+    name: card.querySelector('.p-name').value.trim(),
+    price: Number(card.querySelector('.p-price').value),
+    mrp: Number(card.querySelector('.p-mrp').value),
+    stock
+  }).eq('id', id);
+  btn.disabled = false;
+  toast(error ? error.message : 'Product updated!');
+  loadAll();
+}
+
+async function toggleProd(id, active) {
+  const { error } = await sb.from('products').update({ active }).eq('id', id);
+  toast(error ? error.message : (active ? 'Product visible' : 'Product hidden'));
+  loadAll();
+}
+
+async function delProd(id) {
+  if (!confirm('Delete this product?')) return;
+  const { error } = await sb.from('products').delete().eq('id', id);
+  toast(error ? error.message : 'Product deleted');
+  loadAll();
+}
+
+$('np-save').onclick = async () => {
+  const name = $('np-name').value.trim();
+  const category = $('np-cat').value.trim() || 'Custom';
+  const price = Number($('np-price').value);
+  const mrp = Number($('np-mrp').value);
+  if (!name || !price) return toast('Enter product name and price');
+
+  const colors = $('np-colors').value.split(',').map(c => c.trim().split(':')).filter(x => x.length === 2);
+  const stock = { S:+$('np-s').value, M:+$('np-m').value, L:+$('np-l').value, XL:+$('np-xl').value, XXL:+$('np-xxl').value };
+  let image = '';
+  const file = $('np-file').files[0];
+
+  $('np-save').disabled = true;
+  if (file) {
+    const path = `prod_${Date.now()}_${file.name.replace(/[^a-zA-Z0-9.]/g,'')}`;
+    const { error: upErr } = await sb.storage.from('product-images').upload(path, file);
+    if (upErr) { $('np-save').disabled = false; return toast(upErr.message); }
+    image = path;
+  }
+
+  const { error } = await sb.from('products').insert();
+  $('np-save').disabled = false;
+  if (error) return toast(error.message);
+  toast('New product added!');
+  $('np-name').value = ''; $('np-file').value = '';
+  loadAll();
+};
+
+$('nd-save').onclick = async () => {
+  const title = $('nd-title').value.trim();
+  const file = $('nd-file').files[0];
+  if (!file) return toast('Select a design image');
+  $('nd-save').disabled = true;
+  const path = `design_${Date.now()}_${file.name.replace(/[^a-zA-Z0-9.]/g,'')}`;
+  const { error: upErr } = await sb.storage.from('product-images').upload(path, file);
+  if (upErr) { $('nd-save').disabled = false; return toast(upErr.message); }
+
+  const { error } = await sb.from('designs').insert([{ title: title || 'Custom Design', image: path }]);
+  $('nd-save').disabled = false;
+  if (error) return toast(error.message);
+  toast('Design uploaded!');
+  $('nd-title').value = ''; $('nd-file').value = '';
+  loadAll();
+};
+
+async function delDesign(id) {
+  if (!confirm('Delete this design?')) return;
+  const { error } = await sb.from('designs').delete().eq('id', id);
+  toast(error ? error.message : 'Design deleted');
+  loadAll();
+}
+
+$('sh-save').onclick = async () => {
+  $('sh-save').disabled = true;
+  await sb.from('settings').upsert([{ key: 'wa', value: $('sh-wa').value.trim() }, { key: 'addr', value: $('sh-addr').value.trim() }]);
+  $('sh-save').disabled = false;
+  toast('Shop details saved!');
+};
+
+initAuth();
+</script>
+</body>
+</html>
+
 
