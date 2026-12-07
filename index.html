@@ -135,6 +135,26 @@ select{width:100%;background:var(--bg);color:var(--ink);border:1px solid var(--l
 .ig{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px}.ic{margin:0;background:var(--sf);border:1px solid var(--ln);border-radius:16px;overflow:hidden}.ic img{width:100%;aspect-ratio:4/5;object-fit:cover;display:block}.ic figcaption{padding:12px 14px;display:flex;flex-direction:column;gap:10px}.ic .btn{padding:10px 14px;font-size:14px;justify-content:center}
 .th img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .4s}.card:hover .th img{transform:scale(1.04)}.card.sold .th img{opacity:.4;filter:grayscale(1)}.it .mn img{width:100%;height:100%;object-fit:cover;border-radius:10px}.fin img{width:100%;height:100%;object-fit:cover}.fin{aspect-ratio:4/5}
 .md .th img{height:auto;max-height:75vh}
+.card{display:flex;flex-direction:column}
+.card .co{display:block;width:100%;border:0;background:none;padding:0;text-align:left;color:inherit}
+.card .cs{display:flex;gap:8px;flex-wrap:wrap;padding:0 16px 16px}
+.csw{width:26px;height:26px;border-radius:50%;border:2px solid var(--ln);padding:0;transition:transform .15s}
+.csw:hover{transform:scale(1.12)}
+.csw[aria-checked="true"]{outline:2px solid var(--bl);outline-offset:2px}
+.tw{position:relative;display:block;width:100%;height:100%}
+.md .th .tw{height:auto}
+.tn{position:absolute;inset:0;mix-blend-mode:multiply;pointer-events:none;transition:background-color .25s,opacity .25s}
+.th svg.tb,.md .th svg.tb{position:absolute;right:10px;bottom:10px;width:46px;height:44px;background:var(--sf);border:1px solid var(--ln);border-radius:10px;padding:4px;transform:none!important;opacity:1!important;filter:none!important}
+.th svg.tb path{transition:fill .25s}
+.up-in{position:absolute;width:1px;height:1px;opacity:0;overflow:hidden}
+.up-drop{display:flex!important;flex-direction:column;align-items:center;gap:4px;border:2px dashed var(--ln);border-radius:14px;padding:20px;text-align:center;cursor:pointer;background:var(--bg);font-weight:500!important;margin:0!important;transition:border-color .2s}
+.up-drop:hover,.up-drop.drag,.up-in:focus-visible+.up-drop{border-color:var(--bl)}
+.up-drop strong{color:var(--bl)}
+.up-list{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}
+.up-list:empty{display:none}
+.up-it{position:relative;width:84px;height:84px;border-radius:10px;overflow:hidden;border:1px solid var(--ln)}
+.up-it img{width:100%;height:100%;object-fit:cover;display:block}
+.up-it button{position:absolute;top:4px;right:4px;width:24px;height:24px;border-radius:50%;border:0;background:var(--ink);color:var(--bg);font-size:12px;line-height:1;padding:0}
 .dsl{overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent);mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent)}.dtr{display:flex;width:max-content;animation:dsl var(--dur,40s) linear infinite}.dsl:hover .dtr,.dsl.hold .dtr{animation-play-state:paused}.dtr .ic{width:250px;flex:none;margin:0 18px 0 0}@keyframes dsl{to{transform:translateX(-50%)}}@media(prefers-reduced-motion:reduce){.dsl{overflow-x:auto}.dtr{animation:none}}
 </style>
 <link rel="stylesheet" href="./NJ Designer House _ Custom Embroidery in Vadodara_files/refinements.css">
@@ -177,7 +197,7 @@ select{width:100%;background:var(--bg);color:var(--ink);border:1px solid var(--l
 <section id="custom"><div class="w">
   <div class="sh rv in"><h2>Customize your own</h2></div>
   <div class="cf rv in" id="cf">
-    <div><label for="cg">Garment</label><select id="cg"><option>T-shirt</option><option>Oversized T-shirt</option><option>Hoodie</option><option>Sweatshirt</option><option>Embroidery patch</option></select></div>
+    <div><label for="cg">Garment</label><select id="cg"><option>T-shirt</option><option>Oversized T-shirt</option><option>Hoodie</option><option>Sweatshirt</option><option>Uniform (school / corporate / staff)</option><option>Embroidery patch</option></select></div>
     <div><label for="cd">Design</label><select id="cd">
       <option>Mountain or nature scene</option>
       <option data-category="Anime Designs" data-aliases="anime,animes,anime design,anime embroidery">Anime embroidery</option>
@@ -195,7 +215,12 @@ select{width:100%;background:var(--bg);color:var(--ink);border:1px solid var(--l
     <div><label for="cp">Placement</label><select id="cp"><option>Chest left</option><option>Chest centre</option><option>Back</option><option>Sleeve</option></select></div>
     <div><label for="cq">Quantity</label><input id="cq" type="number" min="1" max="99" value="1"></div>
     <div class="full"><label for="cn">Your idea, name or text</label><textarea id="cn" rows="3" maxlength="300" placeholder="Example: my dog Bruno, small, near the heart"></textarea></div>
-    <div class="full"><a class="btn wa" id="cs" target="_blank" rel="noopener" href="https://wa.me/917778889888?text=Hi%20NJ%20Designer%20House%2C%20I%20want%20a%20custom%20embroidered%20piece%3A%0AGarment%3A%20T-shirt%0ADesign%3A%20Mountain%20or%20nature%20scene%0AColour%3A%20Black%0ASize%3A%20M%0APlacement%3A%20Chest%20left%0AQuantity%3A%201%0AI%20will%20send%20my%20photo%20or%20logo%20here.">Send custom order on WhatsApp</a><p class="sb" style="margin:10px 0 0">After the chat opens, send your photo or logo in the same chat. We reply with a stitch preview and price.</p></div>
+    <div class="full" style="position:relative"><span style="font-weight:700;font-size:14px;display:block;margin-bottom:6px">Upload your photos (optional)</span>
+      <input id="cu" class="up-in" type="file" accept="image/jpeg,image/png,image/webp,image/heic" multiple>
+      <label for="cu" class="up-drop" id="cud"><strong>Tap to upload or drop photos here</strong><span class="sb">Your t-shirt photo, logo, sketch or uniform reference. Up to 5 images, 8 MB each.</span></label>
+      <div class="up-list" id="cul" aria-live="polite"></div>
+    </div>
+    <div class="full"><a class="btn wa" id="cs" target="_blank" rel="noopener" href="https://wa.me/917778889888?text=Hi%20NJ%20Designer%20House%2C%20I%20want%20a%20custom%20embroidered%20piece%3A%0AGarment%3A%20T-shirt%0ADesign%3A%20Mountain%20or%20nature%20scene%0AColour%3A%20Black%0ASize%3A%20M%0APlacement%3A%20Chest%20left%0AQuantity%3A%201%0AI%20will%20send%20my%20photo%20or%20logo%20here.">Send custom order on WhatsApp</a><p class="sb" style="margin:10px 0 0">Your uploaded photos are attached to the WhatsApp message as links. We reply with a stitch preview and price.</p></div>
   </div>
 </div></section>
 
@@ -271,9 +296,17 @@ function links(){$("#heroWa").href=wa(hi);$("#fab").href=wa(hi);document.querySe
 function lum(h){const n=parseInt(h.slice(1),16);return (.3*(n>>16)+.59*((n>>8)&255)+.11*(n&255))/255}
 const MT={"lake": "<circle cx=\"124\" cy=\"74\" r=\"6\" fill=\"#c8622c\"/><path d=\"M62 112L88 78L99 92L112 72L140 112Z\" fill=\"#ece4d2\"/><path d=\"M88 78L99 92L94 112H78Z\" fill=\"#9c9b92\"/><path d=\"M112 72L124 92L120 112H108Z\" fill=\"#a9a79c\"/><path d=\"M60 112L66 92L72 112ZM70 112L77 88L84 112ZM130 112L136 94L142 112Z\" fill=\"#1f4a32\"/><path d=\"M82 112H130L127 118H85Z\" fill=\"#6aa0a8\"/>", "panda": "<path d=\"M66 118Q64 80 72 64M76 118Q76 86 82 68\" stroke=\"#6bb04f\" stroke-width=\"3\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M72 76l8-4M72 90l8-4M70 102l8-4\" stroke=\"#8fd070\" stroke-width=\"2\" stroke-linecap=\"round\"/><ellipse cx=\"112\" cy=\"108\" rx=\"14\" ry=\"11\" fill=\"#f4f1ea\"/><ellipse cx=\"99\" cy=\"110\" rx=\"5\" ry=\"8\" fill=\"#161616\"/><ellipse cx=\"125\" cy=\"110\" rx=\"5\" ry=\"8\" fill=\"#161616\"/><circle cx=\"112\" cy=\"90\" r=\"11\" fill=\"#f4f1ea\"/><circle cx=\"103\" cy=\"81\" r=\"4.2\" fill=\"#161616\"/><circle cx=\"121\" cy=\"81\" r=\"4.2\" fill=\"#161616\"/><ellipse cx=\"107.5\" cy=\"90\" rx=\"3\" ry=\"4\" fill=\"#161616\" transform=\"rotate(20 107.5 90)\"/><ellipse cx=\"116.5\" cy=\"90\" rx=\"3\" ry=\"4\" fill=\"#161616\" transform=\"rotate(-20 116.5 90)\"/><circle cx=\"112\" cy=\"95\" r=\"2\" fill=\"#161616\"/>", "camp": "<path d=\"M74 120V84Q74 62 100 62Q126 62 126 84V120Z\" fill=\"#33503f\" stroke=\"#c9a36b\" stroke-width=\"2.5\"/><path d=\"M80 100L100 74L120 100Z\" fill=\"#e8dfca\"/><path d=\"M92 118L102 99L112 118Z\" fill=\"#d6b56e\"/><circle cx=\"118\" cy=\"115\" r=\"3.5\" fill=\"#e0662c\"/><circle cx=\"86\" cy=\"72\" r=\"4\" fill=\"#e8c46a\"/><circle cx=\"112\" cy=\"70\" r=\"1.2\" fill=\"#e8c46a\"/><circle cx=\"104\" cy=\"66\" r=\"1.2\" fill=\"#e8c46a\"/>", "leaf": "<path d=\"M76 122C82 100 94 82 110 60\" stroke=\"#cdbf93\" stroke-width=\"2\" fill=\"none\"/><g fill=\"#ece2c4\"><ellipse cx=\"82\" cy=\"106\" rx=\"2.8\" ry=\"6.5\" transform=\"rotate(-50 82 106)\"/><ellipse cx=\"90\" cy=\"92\" rx=\"2.8\" ry=\"6.5\" transform=\"rotate(-42 90 92)\"/><ellipse cx=\"98\" cy=\"78\" rx=\"2.8\" ry=\"6.5\" transform=\"rotate(-34 98 78)\"/><ellipse cx=\"106\" cy=\"65\" rx=\"2.8\" ry=\"6.5\" transform=\"rotate(-26 106 65)\"/><ellipse cx=\"90\" cy=\"104\" rx=\"2.8\" ry=\"6.5\" transform=\"rotate(52 90 104)\"/><ellipse cx=\"98\" cy=\"90\" rx=\"2.8\" ry=\"6.5\" transform=\"rotate(46 98 90)\"/><ellipse cx=\"106\" cy=\"76\" rx=\"2.8\" ry=\"6.5\" transform=\"rotate(40 106 76)\"/><ellipse cx=\"112\" cy=\"62\" rx=\"2.8\" ry=\"6.5\" transform=\"rotate(20 112 62)\"/></g>", "peaks": "<circle cx=\"112\" cy=\"76\" r=\"9\" fill=\"#c8622c\"/><path d=\"M62 114L88 84L100 98L114 82L140 114Z\" fill=\"#8a8f98\"/><path d=\"M88 84L100 98L96 114H78Z\" fill=\"#cfd3da\"/><path d=\"M114 82L126 98L120 114H106Z\" fill=\"#cfd3da\"/><path d=\"M66 114L72 100L78 114ZM126 114L132 102L138 114Z\" fill=\"#4f7a5a\"/>", "logo": "<text x=\"100\" y=\"106\" text-anchor=\"middle\" font-family=\"Playfair Display,serif\" font-weight=\"800\" font-size=\"26\" fill=\"#fff\">NJ</text><path d=\"M76 114H124\" stroke=\"#e5282e\" stroke-width=\"2.5\" stroke-linecap=\"round\"/>"};
 function art(m){return `<g filter="url(#puff)">${MT[m]||""}</g>`}
-function shirt(p,ci){if(p.img)return `<img src="${esc(p.img)}" alt="${esc(p.n)}" loading="lazy" width="640" height="800">`;const c=p.col[ci][1],th=lum(c)>.5?"#e5282e":"#ffffff",t=p.t||"tee";
- const b={tee:"M40 40L75 25Q100 45 125 25L160 40L148 75L132 68V165H68V68L52 75Z",hood:"M35 55L72 28Q100 52 128 28L165 55L150 100L134 92V168H66V92L50 100Z",sweat:"M32 52L72 27Q100 48 128 27L168 52L154 112L134 104V168H66V104L46 112Z"}[t];
- return `<svg viewBox="0 0 200 190" aria-hidden="true"><path d="${b}" fill="${c}" stroke="rgba(0,0,0,.25)" stroke-width="2"/>${art(p.m,th)}</svg>`}
+const HEX=/^#[0-9a-f]{6}$/i,BLANK="#e9e6df",TINT=".6";
+function normCol(v){if(typeof v==="string"){try{v=JSON.parse(v)}catch{return[]}}if(!Array.isArray(v))return[];
+ return v.map(c=>Array.isArray(c)?[c[0],c[1]]:c&&typeof c==="object"?[c.n??c.name,c.h??c.hex]:null).filter(c=>c&&String(c[0]??"").trim()&&HEX.test(String(c[1]??"").trim())).map(c=>[String(c[0]).trim(),String(c[1]).trim().toLowerCase()])}
+const cName=(p,ci)=>p.col[ci]?.[0]||"",cHex=(p,ci)=>p.col[ci]?.[1]||"";
+const SHAPES={tee:"M40 40L75 25Q100 45 125 25L160 40L148 75L132 68V165H68V68L52 75Z",hood:"M35 55L72 28Q100 52 128 28L165 55L150 100L134 92V168H66V92L50 100Z",sweat:"M32 52L72 27Q100 48 128 27L168 52L154 112L134 104V168H66V104L46 112Z"};
+function shirt(p,ci,tinted,mini){const c=cHex(p,ci),b=SHAPES[p.t||"tee"]||SHAPES.tee;
+ if(p.img)return `<span class="tw"><img src="${esc(p.img)}" alt="${esc(p.n)}${c?", "+esc(cName(p,ci)):""}" loading="lazy" width="640" height="800"><span class="tn" style="background:${c||"transparent"};opacity:${tinted&&c?TINT:0}"></span>${c&&!mini?`<svg class="tb" viewBox="0 0 200 190" aria-hidden="true"><path data-fill d="${SHAPES.tee}" fill="${c}" stroke="rgba(0,0,0,.3)" stroke-width="5"/></svg>`:""}</span>`;
+ const th=lum(c||BLANK)>.5?"#e5282e":"#ffffff";
+ return `<svg viewBox="0 0 200 190" aria-hidden="true"><path data-fill d="${b}" fill="${c||BLANK}" stroke="rgba(0,0,0,.25)" stroke-width="2"/>${art(p.m,th)}</svg>`}
+function tint(el,hex){el.querySelectorAll(".tn").forEach(t=>{t.style.background=hex||"transparent";t.style.opacity=hex?TINT:0});el.querySelectorAll("[data-fill]").forEach(f=>f.setAttribute("fill",hex||BLANK))}
+const cardSel=new Map();
 function chips(){
  const categories=new Map([["","All designs"],...designOptions.map(option=>[categoryKey(option.dataset.category),option.dataset.category])]);
  S.p.forEach(product=>{const key=productCategory(product.c);if(!categories.has(key))categories.set(key,product.c.trim())});
@@ -292,7 +325,8 @@ function grid(){
  const custom=customDesigns.get(cat);
  const animeSample=cat==="anime designs"&&!products.length;
  const matches=products.filter(product=>`${product.n} ${product.c} ${productCategory(product.c)}`.toLowerCase().includes(query));
- gridElement.innerHTML=matches.map(p=>{const[k,l]=status(p);return `<button class="card ${k==="out"?"sold":""}" data-id="${p.id}" aria-label="${esc(p.n)}, ${l}"><div class="th"><span class="bg ${k}">${l}</span>${shirt(p,0)}</div><div class="inf"><h3>${esc(p.n)}</h3><div class="pr">${inr(p.p)}<s>${inr(p.o)}</s></div><div class="sb">${esc(customDesigns.get(productCategory(p.c))?.dataset.category||p.c)} · ${p.col.length} colours</div></div></button>`}).join("")||(
+ gridElement.innerHTML=matches.map(p=>{const[k,l]=status(p),picked=cardSel.has(p.id),ci=picked?cardSel.get(p.id):0,n=p.col.length;
+  return `<article class="card ${k==="out"?"sold":""}"><button type="button" class="co" data-id="${p.id}" aria-label="${esc(p.n)}, ${l}"><div class="th"><span class="bg ${k}">${l}</span>${shirt(p,ci,picked)}</div><div class="inf"><h3>${esc(p.n)}</h3><div class="pr">${inr(p.p)}<s>${inr(p.o)}</s></div><div class="sb">${esc(customDesigns.get(productCategory(p.c))?.dataset.category||p.c)}${n?` · <span class="cn">${picked?esc(cName(p,ci)):n+" "+(n===1?"colour":"colours")}</span>`:""}</div></div></button>${n?`<div class="cs" role="radiogroup" aria-label="Colours for ${esc(p.n)}">${p.col.map((c,i)=>`<button type="button" class="csw" role="radio" aria-checked="${picked&&i===ci}" aria-label="${esc(c[0])}" title="${esc(c[0])}" data-pid="${p.id}" data-cci="${i}" style="background:${c[1]}"></button>`).join("")}</div>`:""}</article>`}).join("")||(
   animeSample?`<div class="category-empty anime-sample"><img src="/images/anime-embroidered-tee.jpg" alt="Black T-shirt with a row of embroidered anime eyes" width="301" height="251" loading="lazy"><div><h3>Anime eye embroidery</h3><p>Like this sample? Tell us your favourite character or share a reference image on WhatsApp to request your own embroidered T-shirt.</p><a class="btn wa" href="#custom" data-order-category>Request an anime design</a></div></div>`:
   custom&&!products.length?`<div class="category-empty"><h3>${esc(custom.dataset.category)}</h3><p>No catalog pieces are listed in this category. Request this design on a T-shirt or another garment.</p><a class="btn wa" href="#custom" data-order-category>Start a custom order</a></div>`:
   `<p class="empty">No pieces match your search. Try another design or <a href="#custom"${custom?" data-order-category":""}>create your own</a>.</p>`);
@@ -302,17 +336,18 @@ function grid(){
  reveal();
 }
 $("#chips").onclick=e=>{const button=e.target.closest("[data-c]");if(!button)return;$("#chips [aria-pressed='true']")?.setAttribute("aria-pressed","false");cat=button.dataset.c;button.setAttribute("aria-pressed","true");$("#search").value="";grid()};
-$("#grid").onclick=e=>{const button=e.target.closest("[data-id]");if(button)openP(+button.dataset.id);if(e.target.closest("[data-order-category]")){$("#cd").value=customDesigns.get(cat).value;cust()}};
+$("#grid").onclick=e=>{const sw=e.target.closest("[data-cci]");if(sw){const p=S.p.find(x=>x.id===+sw.dataset.pid),i=+sw.dataset.cci,card=sw.closest(".card");if(!p)return;cardSel.set(p.id,i);card.querySelectorAll("[data-cci]").forEach(b=>b.setAttribute("aria-checked",String(b===sw)));tint(card.querySelector(".th"),cHex(p,i));const nm=card.querySelector(".cn");if(nm)nm.textContent=cName(p,i);return}
+ const button=e.target.closest("[data-id]");if(button)openP(+button.dataset.id);if(e.target.closest("[data-order-category]")){$("#cd").value=customDesigns.get(cat).value;cust()}};
 $("#search").addEventListener("input",grid);
 $("#navIdeas").onclick=()=>{$("#ideas details").open=true};
-function openP(id){if(!catalogReady)return toast("Availability is updating. Please chat with us on WhatsApp.");returnFocus=document.activeElement;sel={p:S.p.find(x=>x.id===id),size:null,ci:0,q:1};rm();$("#ov").classList.add("open");document.body.style.overflow="hidden";$("#mx").focus()}
-const line=(p,c)=>`${p.n} | ${p.col[c.ci][0]} | Size ${c.size} | Qty ${c.q} | ${inr(p.p*c.q)}${c.note?" | Note: "+c.note:""}`;
+function openP(id){if(!catalogReady)return toast("Availability is updating. Please chat with us on WhatsApp.");returnFocus=document.activeElement;sel={p:S.p.find(x=>x.id===id),size:null,ci:cardSel.get(id)??0,tinted:cardSel.has(id),q:1};rm();$("#ov").classList.add("open");document.body.style.overflow="hidden";$("#mx").focus()}
+const line=(p,c)=>`${p.n}${cName(p,c.ci)?` | Colour: ${cName(p,c.ci)} (${cHex(p,c.ci)})`:""} | Size ${c.size} | Qty ${c.q} | ${inr(p.p*c.q)}${c.note?" | Note: "+c.note:""}`;
 function rm(){const previous=document.activeElement;const focusSelector=previous?.dataset.ci!==undefined?`[data-ci="${previous.dataset.ci}"]`:previous?.dataset.sz?`[data-sz="${previous.dataset.sz}"]`:previous?.id?`#${previous.id}`:null;const{p,size,ci,q}=sel,[k,l]=status(p),left=size?p.s[size]:0;
  const m=k==="out"?`<span style="color:var(--bd)">Sold out right now. Message us to know when it is back.</span>`:!size?"Pick a size to see stock.":left<=3?`<span style="color:var(--wn)">Only ${left} left in size ${size}.</span>`:`<span style="color:var(--ok)">Size ${size} is in stock.</span>`;
  sel.left=left;sel.inc=size?cart.filter(c=>c.id===p.id&&c.size===size).reduce((a,c)=>a+c.q,0):0;
- $("#md").innerHTML=`<button class="ib x" id="mx" aria-label="Close">✕</button><div class="th">${shirt(p,ci)}</div><div class="mb"><h2 id="mt" style="font-size:28px">${esc(p.n)}</h2>
+ $("#md").innerHTML=`<button class="ib x" id="mx" aria-label="Close">✕</button><div class="th">${shirt(p,ci,sel.tinted)}</div><div class="mb"><h2 id="mt" style="font-size:28px">${esc(p.n)}</h2>
  <p class="pr" style="margin:6px 0 0;font-size:20px">${inr(p.p)}<s>${inr(p.o)}</s> <span class="bg ${k}" style="position:static;margin-left:8px">${l}</span></p>
- <div class="lb">Colour: ${esc(p.col[ci][0])}</div><div class="op" role="radiogroup" aria-label="Colour">${p.col.map((c,i)=>`<button class="sw" role="radio" aria-checked="${i===ci}" aria-label="${esc(c[0])}" data-ci="${i}" style="background:${c[1]}"></button>`).join("")}</div>
+ ${p.col.length?`<div class="lb">Colour: ${esc(cName(p,ci))}</div><div class="op" role="radiogroup" aria-label="Colour">${p.col.map((c,i)=>`<button class="sw" role="radio" aria-checked="${i===ci}" aria-label="${esc(c[0])}" title="${esc(c[0])}" data-ci="${i}" style="background:${c[1]}"></button>`).join("")}</div>`:""}
  <div class="lb">Size</div><div class="op" role="radiogroup" aria-label="Size">${SZ.map(s=>`<button class="sz" role="radio" aria-checked="${s===size}" data-sz="${s}" ${p.s[s]===0?`disabled aria-label="${s} sold out"`:""}>${s}</button>`).join("")}</div>
  <div class="ms">${m}</div>
  ${k==="out"?`<p><a class="btn wa" target="_blank" rel="noopener" href="${wa("Hi, please tell me when "+p.n+" is back in stock.")}">Ask on WhatsApp</a></p>`:`<label class="lb" for="nt">Design note (optional)</label><textarea id="nt" rows="2" maxlength="120" placeholder="Name, logo, photo idea, placement">${esc(sel.note||"")}</textarea>
@@ -321,7 +356,7 @@ function rm(){const previous=document.activeElement;const focusSelector=previous
 $("#md").addEventListener("input",e=>{if(sel&&e.target.id==="nt")sel.note=e.target.value});
 $("#md").onclick=e=>{const t=e.target;if(!sel)return;
  if(t.closest("#mx"))return cm();
- const c=t.closest("[data-ci]");if(c){sel.ci=+c.dataset.ci;return rm()}
+ const c=t.closest("[data-ci]");if(c){sel.ci=+c.dataset.ci;sel.tinted=true;cardSel.set(sel.p.id,sel.ci);return rm()}
  const s=t.closest("[data-sz]");if(s&&!s.disabled){sel.size=s.dataset.sz;sel.q=1;return rm()}
  if(t.id==="qm"){sel.q=Math.max(1,sel.q-1);return rm()}
  if(t.id==="qp"){if(!sel.size)return toast("Pick a size first");if(sel.q+sel.inc>=sel.left)return toast("That is all we have in this size");sel.q++;return rm()}
@@ -332,7 +367,7 @@ $("#md").onclick=e=>{const t=e.target;if(!sel)return;
 function cm(){if(!$("#ov").classList.contains("open"))return;$("#ov").classList.remove("open");document.body.style.overflow="";sel=null;returnFocus?.focus()}
 $("#ov").onclick=e=>{if(e.target.id==="ov")cm()};
 function dc(){const n=cart.reduce((a,c)=>a+c.q,0),sum=cart.reduce((a,c)=>a+c.q*S.p.find(p=>p.id===c.id).p,0);$("#cc").textContent=n;$("#tot").textContent=inr(sum);
- $("#its").innerHTML=cart.length?cart.map((c,i)=>{const p=S.p.find(x=>x.id===c.id);return `<div class="it"><div class="mn">${shirt(p,c.ci)}</div><div style="flex:1"><b>${esc(p.n)}</b><div class="sb">${esc(p.col[c.ci][0])} · Size ${c.size} · Qty ${c.q}</div>${c.note?`<div class="sb">Note: ${esc(c.note)}</div>`:""}<button class="rm" data-i="${i}">Remove</button></div><b>${inr(p.p*c.q)}</b></div>`}).join(""):`<p class="sb">Nothing here yet. Pick a piece from the shop.</p>`;
+ $("#its").innerHTML=cart.length?cart.map((c,i)=>{const p=S.p.find(x=>x.id===c.id);return `<div class="it"><div class="mn">${shirt(p,c.ci,true,true)}</div><div style="flex:1"><b>${esc(p.n)}</b><div class="sb">${cName(p,c.ci)?esc(cName(p,c.ci))+" · ":""}Size ${c.size} · Qty ${c.q}</div>${c.note?`<div class="sb">Note: ${esc(c.note)}</div>`:""}<button class="rm" data-i="${i}">Remove</button></div><b>${inr(p.p*c.q)}</b></div>`}).join(""):`<p class="sb">Nothing here yet. Pick a piece from the shop.</p>`;
  const a=$("#cwa");cart.length?(a.href=wa("Hi NJ Designer House, I want to order:\n"+cart.map((c,i)=>(i+1)+". "+line(S.p.find(p=>p.id===c.id),c)).join("\n")+"\nProduct subtotal: "+inr(sum)+"\nPlease confirm availability, customization and delivery charges."),a.removeAttribute("aria-disabled"),a.style.opacity=1):(a.removeAttribute("href"),a.setAttribute("aria-disabled","true"),a.style.opacity=.45)}
 $("#its").onclick=e=>{const b=e.target.closest("[data-i]");if(b){cart.splice(+b.dataset.i,1);dc()}};
 const oc=()=>{returnFocus=document.activeElement;$("#dw").inert=false;$("#dw").classList.add("open");$("#drawerBackdrop").hidden=false;document.body.style.overflow="hidden";$("#dw").setAttribute("aria-hidden","false");$("#cx").focus()},cc=()=>{if(!$("#dw").classList.contains("open"))return;$("#dw").classList.remove("open");$("#dw").inert=true;$("#drawerBackdrop").hidden=true;document.body.style.overflow="";$("#dw").setAttribute("aria-hidden","true");returnFocus?.focus()};
@@ -348,9 +383,9 @@ $("#themeBtn").onclick=()=>theme(R.getAttribute("data-theme")==="dark"?"light":"
 async function load(){
   try{
     if(!window.supabase){
-      await new Promise((res,rej)=>{const s=document.createElement("script");s.src="https://jsdelivr.net";s.onload=res;s.onerror=rej;document.head.appendChild(s)});
+      await new Promise((res,rej)=>{const s=document.createElement("script");s.src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2";s.onload=res;s.onerror=rej;document.head.appendChild(s)});
     }
-    if(!window._sb) window._sb = window.supabase.createClient('https://supabase.co', 'sb_publishable_HwVnz5g4FqAlP6eYUIloXw_z1IgQeno');
+    if(!window._sb) window._sb = window.supabase.createClient('https://vangodyhlrpjyiywbrsr.supabase.co', 'sb_publishable_HwVnz5g4FqAlP6eYUIloXw_z1IgQeno');
     const [{data:prods,error:e1},{data:des,error:e2},{data:sets,error:e3}] = await Promise.all([
       window._sb.from('products').select('*').eq('active',true).order('sort',{ascending:true}),
       window._sb.from('designs').select('*').order('id',{ascending:false}),
@@ -358,7 +393,7 @@ async function load(){
     ]);
     if(e1||e2||e3) throw Error();
     const imgUrl = p => !p?'':(p.startsWith('http')||p.startsWith('images/'))?p:window._sb.storage.from('product-images').getPublicUrl(p).data.publicUrl;
-    S.p = (prods||[]).map(x=>({id:x.id,n:x.name,c:x.category,t:/sweat/i.test(x.name)?'sweat':'tee',p:x.price,o:x.mrp||x.price,col:x.colors,s:x.stock,img:imgUrl(x.image)}));
+    S.p = (prods||[]).map(x=>({id:x.id,n:x.name,c:x.category,t:/sweat/i.test(x.name)?'sweat':'tee',p:x.price,o:x.mrp||x.price,col:normCol(x.colors),s:{S:0,M:0,L:0,XL:0,XXL:0,...(x.stock||{})},img:imgUrl(x.image)}));cardSel.clear();
     (sets||[]).forEach(r=>{if(r.key==="wa")S.wa=r.value;if(r.key==="addr")S.addr=r.value});
     catalogReady=true;chips();$("#catalogStatus").textContent="Select a category to get started.";grid();dc();links();addr();cust();
     if(des && des.length){
@@ -370,9 +405,33 @@ async function load(){
   }
 }
 const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-function addr(){$("#addr").innerHTML=S.addr?`<b>Visit our shop</b><br>${esc(S.addr).replace(/\n/g,"<br>")}<br><a href="https://google.com{encodeURIComponent(S.addr)}" target="_blank" rel="noopener">Open in Google Maps ↗</a>`:""}
-function cust(){const g=i=>$(`#${i}`).value.trim();$("#cs").href=`https://wa.me{S.wa}?text=${encodeURIComponent("Hi NJ Designer House, I want a custom embroidered piece:\nGarment: "+g("cg")+"\nDesign: "+g("cd")+"\nSize: "+g("cz")+"\nColor: "+g("cc")+"\nNotes: "+g("cn"))}`;}
-$("#cs").addEventListener("click",e=>{const q=$("#cq");if(!q.checkValidity()||!q.value){e.preventDefault();q.reportValidity();q.focus();return}cust()});
+function addr(){$("#addr").innerHTML=S.addr?`<b>Visit our shop</b><br>${esc(S.addr).replace(/\n/g,"<br>")}<br><a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(S.addr)}" target="_blank" rel="noopener">Open in Google Maps ↗</a>`:""}
+const ups=[],MAX_UP=5,MAX_MB=8;
+function custMsg(photoLinks=[]){const g=i=>$(`#${i}`).value.trim();
+ let m="Hi NJ Designer House, I want a custom embroidered piece:\nGarment: "+g("cg")+"\nDesign: "+g("cd")+"\nColour: "+g("cc2")+"\nSize: "+g("cz")+"\nPlacement: "+g("cp")+"\nQuantity: "+(g("cq")||"1");
+ if(g("cn"))m+="\nNotes: "+g("cn");
+ m+=photoLinks.length?"\nMy photos:\n"+photoLinks.join("\n"):ups.length?`\nI will send my ${ups.length} photo${ups.length>1?"s":""} in this chat.`:"\nI will send my photo or logo here.";
+ return m}
+function cust(){$("#cs").href=wa(custMsg())}
+function renderUps(){$("#cul").innerHTML=ups.map((u,i)=>`<div class="up-it"><img src="${u.url}" alt="Uploaded photo ${i+1}"><button type="button" data-ui="${i}" aria-label="Remove photo ${i+1}">✕</button></div>`).join("");cust()}
+function addUps(files){for(const f of files){if(ups.length>=MAX_UP){toast(`You can upload up to ${MAX_UP} photos`);break}if(!/^image\//.test(f.type)){toast(f.name+" is not an image");continue}if(f.size>MAX_MB*1048576){toast(f.name+` is over ${MAX_MB} MB`);continue}ups.push({file:f,url:URL.createObjectURL(f)})}renderUps()}
+$("#cu").addEventListener("change",e=>{addUps(e.target.files);e.target.value=""});
+$("#cul").onclick=e=>{const b=e.target.closest("[data-ui]");if(!b)return;const[u]=ups.splice(+b.dataset.ui,1);URL.revokeObjectURL(u.url);renderUps();$("#cu").focus()};
+const drop=$("#cud");
+["dragenter","dragover"].forEach(t=>drop.addEventListener(t,e=>{e.preventDefault();drop.classList.add("drag")}));
+["dragleave","drop"].forEach(t=>drop.addEventListener(t,e=>{e.preventDefault();drop.classList.remove("drag")}));
+drop.addEventListener("drop",e=>addUps(e.dataTransfer.files));
+async function uploadUps(){if(!window._sb)return[];const out=[];
+ for(const u of ups){const safe=u.file.name.replace(/[^a-zA-Z0-9.]/g,"").slice(-40)||"photo.jpg";const path=`customer-uploads/${Date.now()}_${Math.random().toString(36).slice(2,8)}_${safe}`;
+  const{error}=await window._sb.storage.from("product-images").upload(path,u.file,{contentType:u.file.type,upsert:false});
+  if(!error)out.push(window._sb.storage.from("product-images").getPublicUrl(path).data.publicUrl)}
+ return out}
+$("#cs").addEventListener("click",async e=>{const q=$("#cq");if(!q.checkValidity()||!q.value){e.preventDefault();q.reportValidity();q.focus();return}cust();if(!ups.length)return;
+ e.preventDefault();const btn=$("#cs");if(btn.getAttribute("aria-busy")==="true")return;const w=window.open("","_blank");const label=btn.textContent;btn.setAttribute("aria-busy","true");btn.textContent="Uploading photos…";
+ let photoLinks=[];try{photoLinks=await uploadUps()}catch{}
+ btn.removeAttribute("aria-busy");btn.textContent=label;const url=wa(custMsg(photoLinks));
+ if(w){w.opener=null;w.location.href=url}else location.href=url;
+ toast(photoLinks.length===ups.length?"Photos attached to your WhatsApp message":"Please attach your photos in the WhatsApp chat too")});
 document.querySelectorAll("#cf select,#cf input,#cf textarea").forEach(e=>e.addEventListener("input",cust));
 links();chips();grid();dc();reveal();cust();addr();
 load();
