@@ -63,6 +63,18 @@ main{padding:22px 26px 60px;min-width:0}
 .dc img{width:100%;aspect-ratio:4/5;object-fit:cover;display:block;background:var(--bg)}
 .dc>*:not(img){margin:8px 10px}
 #msg{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:11px 20px;border-radius:12px;display:none;z-index:50;max-width:92vw;font-weight:600}
+.ce{display:grid;gap:8px;background:var(--bg);border:1px solid var(--ln);border-radius:12px;padding:10px}
+.ce-list{display:grid;gap:6px}
+.ce-row,.ce-add{display:flex;gap:8px;align-items:center}
+.ce input[type=color]{width:42px;height:38px;padding:2px;flex:none;cursor:pointer;background:var(--sf)}
+.ce .ce-rn,.ce .ce-n{flex:1;min-width:0;background:var(--sf)}
+.ce-hex{font-size:12px;color:var(--mu);min-width:62px}
+.ce-row button,.ce-add button{padding:7px 11px;font-size:13px;flex:none}
+.ce-empty{margin:0;color:var(--mu);font-size:13px}
+.ce-pre{display:flex;gap:6px;align-items:center;flex-wrap:wrap;font-size:12px;color:var(--mu)}
+.ce-pre .ce-p{width:24px;height:24px;padding:0;border-radius:50%;border:2px solid var(--ln)}
+.ce-pre .ce-p:hover{transform:scale(1.12)}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .pwb{position:relative}.pwb input{padding-right:72px}.pwb button{position:absolute;right:6px;top:50%;transform:translateY(-50%);padding:6px 10px;font-size:13px;background:transparent;color:var(--bl);box-shadow:none}.pwb button:hover{transform:translateY(-50%);filter:none}
 </style>
 </head>
@@ -117,8 +129,8 @@ main{padding:22px 26px 60px;min-width:0}
           <div><label>Selling Price (₹)</label><input id="np-price" type="number" placeholder="999"></div>
           <div><label>MRP (₹)</label><input id="np-mrp" type="number" placeholder="1299"></div>
         </div>
-        <label>Colors (Format: Name:#hex, Name:#hex)</label>
-        <input id="np-colors" value="Black:#141414, White:#ffffff" style="margin-bottom:12px">
+        <label>Colors available for this t-shirt</label>
+        <div id="np-colors" style="margin-bottom:12px"></div>
         <label>Initial Stock per Size</label>
         <div class="sz" style="margin-bottom:12px">
           <div><label>S</label><input id="np-s" type="number" value="5"></div>
@@ -165,6 +177,76 @@ const sb = window.supabase.createClient(SB_URL, SB_KEY);
 
 const $ = id => document.getElementById(id);
 const toast = t => { const m = $('msg'); m.textContent = t; m.style.display = 'block'; clearTimeout(m._t); m._t = setTimeout(() => m.style.display = 'none', 3200); };
+
+const escA = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[c]));
+const HEX = /^#[0-9a-f]{6}$/i;
+const DEFAULT_COLORS = [{ n: 'Black', h: '#141414' }, { n: 'White', h: '#ffffff' }];
+const PRESETS = [
+  { n: 'Black', h: '#141414' }, { n: 'White', h: '#ffffff' }, { n: 'Navy', h: '#243066' },
+  { n: 'Grey', h: '#8a8d93' }, { n: 'Maroon', h: '#6b1e2e' }, { n: 'Olive', h: '#4a5a3a' },
+  { n: 'Red', h: '#c62828' }, { n: 'Royal Blue', h: '#1d5bbf' }, { n: 'Beige', h: '#d8c8a8' }
+];
+
+function normColors(v) {
+  if (typeof v === 'string') { try { v = JSON.parse(v); } catch { v = v.split(',').map(x => x.trim().split(':')); } }
+  if (!Array.isArray(v)) return [];
+  const seen = new Set();
+  return v
+    .map(c => Array.isArray(c) ? { n: c[0], h: c[1] } : (c && typeof c === 'object') ? { n: c.n ?? c.name, h: c.h ?? c.hex } : null)
+    .filter(c => c && String(c.n ?? '').trim() && HEX.test(String(c.h ?? '').trim()))
+    .map(c => ({ n: String(c.n).trim().slice(0, 30), h: String(c.h).trim().toLowerCase() }))
+    .filter(c => { const k = c.n.toLowerCase(); if (seen.has(k)) return false; seen.add(k); return true; });
+}
+
+const EMPTY_CE = '<p class="ce-empty">No colors yet. Add at least one.</p>';
+const ceRow = c => `<div class="ce-row"><input type="color" class="ce-rh" value="${c.h}" aria-label="Shade for ${escA(c.n)}"><input class="ce-rn" value="${escA(c.n)}" maxlength="30" aria-label="Color name"><code class="ce-hex">${c.h}</code><button type="button" class="r ce-del" aria-label="Remove ${escA(c.n)}">✕</button></div>`;
+
+function ceHtml(cols) {
+  return `<div class="ce">
+    <div class="ce-list">${cols.map(ceRow).join('') || EMPTY_CE}</div>
+    <div class="ce-add"><input type="color" class="ce-h" value="#1d5bbf" aria-label="Pick new color"><input class="ce-n" placeholder="Color name, e.g. Navy" maxlength="30" aria-label="New color name"><button type="button" class="ce-btn">+ Add</button></div>
+    <div class="ce-pre"><span>Quick add:</span>${PRESETS.map(c => `<button type="button" class="ce-p" data-n="${c.n}" data-h="${c.h}" title="${c.n}" style="background:${c.h}"><span class="vh">Add ${c.n}</span></button>`).join('')}</div>
+  </div>`;
+}
+
+function readColors(root) {
+  if (!root) return [];
+  return normColors([...root.querySelectorAll('.ce-row')].map(r => ({ n: r.querySelector('.ce-rn').value, h: r.querySelector('.ce-rh').value })));
+}
+
+function ceAdd(ce, n, h) {
+  n = String(n || '').trim().slice(0, 30); h = String(h || '').toLowerCase();
+  if (!n) { toast('Enter a color name'); return false; }
+  if (!HEX.test(h)) { toast('Pick a valid color'); return false; }
+  if (readColors(ce).some(c => c.n.toLowerCase() === n.toLowerCase())) { toast(n + ' is already added'); return false; }
+  const list = ce.querySelector('.ce-list');
+  list.querySelector('.ce-empty')?.remove();
+  list.insertAdjacentHTML('beforeend', ceRow({ n, h }));
+  return true;
+}
+
+function ceAddFromInputs(ce) {
+  const ni = ce.querySelector('.ce-n');
+  if (ceAdd(ce, ni.value, ce.querySelector('.ce-h').value)) { ni.value = ''; ni.focus(); }
+}
+
+document.addEventListener('click', e => {
+  const ce = e.target.closest('.ce'); if (!ce) return;
+  const del = e.target.closest('.ce-del');
+  if (del) { del.closest('.ce-row').remove(); if (!ce.querySelector('.ce-row')) ce.querySelector('.ce-list').innerHTML = EMPTY_CE; return; }
+  const preset = e.target.closest('.ce-p');
+  if (preset) { ceAdd(ce, preset.dataset.n, preset.dataset.h); return; }
+  if (e.target.closest('.ce-btn')) ceAddFromInputs(ce);
+});
+document.addEventListener('input', e => {
+  if (e.target.classList?.contains('ce-rh')) e.target.parentElement.querySelector('.ce-hex').textContent = e.target.value;
+});
+document.addEventListener('keydown', e => {
+  if (e.key !== 'Enter' || !e.target.classList?.contains('ce-n')) return;
+  if (e.isComposing || e.keyCode === 229) return;
+  e.preventDefault(); ceAddFromInputs(e.target.closest('.ce'));
+});
+$('np-colors').innerHTML = ceHtml(DEFAULT_COLORS);
 
 $('sp').onclick = () => { const p = $('pw'); p.type = p.type === 'password' ? 'text' : 'password'; $('sp').textContent = p.type === 'password' ? 'Show' : 'Hide'; };
 $('bg').onclick = () => $('side').classList.toggle('open');
@@ -231,13 +313,13 @@ async function loadAll() {
     const s = p.stock || { S:0, M:0, L:0, XL:0, XXL:0 };
     Object.entries(s).forEach(([sz, q]) => {
       totalStock += Number(q || 0);
-      if (Number(q) <= 2) alertsHtml += `<div class="li"><span><b>${p.name}</b> (Size ${sz})</span><span class="tag ${q==0?'out':'low'}">${q==0?'Out of stock':q+' left'}</span></div>`;
+      if (Number(q) <= 2) alertsHtml += `<div class="li"><span><b>${escA(p.name)}</b> (Size ${sz})</span><span class="tag ${q==0?'out':'low'}">${q==0?'Out of stock':q+' left'}</span></div>`;
     });
     const img = getImgUrl(p.image);
     return `<div class="pc" data-id="${p.id}">
       <div class="im" style="background-image:url('${img}')">${img?'':'No Image'}</div>
       <div class="bd">
-        <div class="hd"><input class="p-name" value="${p.name}"><span class="tag ${p.active?'ok':'out'}">${p.active?'Active':'Hidden'}</span></div>
+        <div class="hd"><input class="p-name" value="${escA(p.name)}"><span class="tag ${p.active?'ok':'out'}">${p.active?'Active':'Hidden'}</span></div>
         <div class="two2">
           <div><label>Price (₹)</label><input class="p-price" type="number" value="${p.price}"></div>
           <div><label>MRP (₹)</label><input class="p-mrp" type="number" value="${p.mrp}"></div>
@@ -245,6 +327,7 @@ async function loadAll() {
         <div class="sz">
           ${['S','M','L','XL','XXL'].map(sz => `<div><label>${sz}</label><input class="p-sz" data-sz="${sz}" type="number" value="${s[sz]??0}"></div>`).join('')}
         </div>
+        <div><label>Colors</label>${ceHtml(normColors(p.colors))}</div>
         <div class="ac">
           <button onclick="saveProd(${p.id}, this)">Save</button>
           <button class="g" onclick="toggleProd(${p.id}, ${!p.active})">${p.active?'Hide':'Show'}</button>
@@ -276,11 +359,14 @@ async function saveProd(id, btn) {
   const card = btn.closest('.pc');
   const stock = {};
   card.querySelectorAll('.p-sz').forEach(i => stock[i.dataset.sz] = Number(i.value || 0));
+  const colors = readColors(card.querySelector('.ce'));
+  if (!colors.length) return toast('Add at least one color for this t-shirt');
   btn.disabled = true;
   const { error } = await sb.from('products').update({
     name: card.querySelector('.p-name').value.trim(),
     price: Number(card.querySelector('.p-price').value),
     mrp: Number(card.querySelector('.p-mrp').value),
+    colors,
     stock
   }).eq('id', id);
   btn.disabled = false;
@@ -308,7 +394,8 @@ $('np-save').onclick = async () => {
   const mrp = Number($('np-mrp').value);
   if (!name || !price) return toast('Enter product name and price');
 
-  const colors = $('np-colors').value.split(',').map(c => c.trim().split(':')).filter(x => x.length === 2);
+  const colors = readColors($('np-colors'));
+  if (!colors.length) return toast('Add at least one color for this t-shirt');
   const stock = { S:+$('np-s').value, M:+$('np-m').value, L:+$('np-l').value, XL:+$('np-xl').value, XXL:+$('np-xxl').value };
   let image = '';
   const file = $('np-file').files[0];
@@ -321,11 +408,12 @@ $('np-save').onclick = async () => {
     image = path;
   }
 
-  const { error } = await sb.from('products').insert();
+  const { error } = await sb.from('products').insert([{ name, category, price, mrp: mrp || price, colors, stock, image, active: true }]);
   $('np-save').disabled = false;
   if (error) return toast(error.message);
   toast('New product added!');
   $('np-name').value = ''; $('np-file').value = '';
+  $('np-colors').innerHTML = ceHtml(DEFAULT_COLORS);
   loadAll();
 };
 
