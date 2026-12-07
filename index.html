@@ -345,32 +345,19 @@ function theme(t,sv){R.setAttribute("data-theme",t);$("#ti").textContent=t==="da
 let st=null;try{st=localStorage.getItem("nj-t")}catch(e){}
 theme(st||"light",false);
 $("#themeBtn").onclick=()=>theme(R.getAttribute("data-theme")==="dark"?"light":"dark",true);
-async function load(){try{const response=await fetch("/api/catalog");if(!response.ok)throw Error();const data=await response.json();
-S.p=data.products.map(x=>({id:x.id,n:x.name,c:x.category,p:x.price,o:x.mrp||x.price,col:x.colors,s:x.stock,img:x.image}));
-data.settings.forEach(r=>{if(r.key==="wa")S.wa=r.value;if(r.key==="addr")S.addr=r.value});
-catalogReady=true;chips();$("#catalogStatus").textContent="Select a category to get started.";grid();dc();links();addr();cust();
-if(data.designs.length){$("#dtr").innerHTML=data.designs.map(x=>`<figure class="ic"><img src="${esc(x.image)}" alt="${esc(x.title)} embroidery design" loading="lazy"><figcaption><b>${esc(x.title)}</b><a class="btn wa" data-idea="${esc(x.title)}" target="_blank" rel="noopener">Ask on WhatsApp</a></figcaption></figure>`).join("");$("#ideas").hidden=false;$("#navIdeas").hidden=false;links()}
-}catch{$("#catalogStatus").innerHTML='Current availability could not be loaded. <button class="retry" id="retry">Try again</button> or contact us on WhatsApp.';$("#retry").onclick=()=>{$("#catalogStatus").textContent="Checking availability…";load()}}}
-const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-function addr(){$("#addr").innerHTML=S.addr?`<b>Visit our shop</b><br>${esc(S.addr).replace(/\n/g,"<br>")}<br><a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(S.addr)}" target="_blank" rel="noopener">Open in Google Maps</a>`:""}
-function cust(){const g=i=>$("#"+i).value.trim();$("#cs").href=wa("Hi NJ Designer House, I want a custom embroidered piece:\nGarment: "+g("cg")+"\nDesign: "+g("cd")+"\nColour: "+g("cc2")+"\nSize: "+g("cz")+"\nPlacement: "+g("cp")+"\nQuantity: "+(g("cq")||1)+(g("cn")?"\nIdea or text: "+g("cn"):"")+"\nI will send my photo or logo here.")}
-$("#cs").addEventListener("click",e=>{const q=$("#cq");if(!q.checkValidity()||!q.value){e.preventDefault();q.reportValidity();q.focus();return}cust()});
-document.querySelectorAll("#cf select,#cf input,#cf textarea").forEach(e=>e.addEventListener("input",cust));
-links();chips();grid();dc();reveal();cust();addr();
-load();
-</script>
-<script src="https://jsdelivr.net"></script>
-<script>
-window.load = async function() {
-  const sb = window.supabase.createClient('https://supabase.co', 'sb_publishable_HwVnz5g4FqAlP6eYUIloXw_z1IgQeno');
-  try {
+async function load(){
+  try{
+    if(!window.supabase){
+      await new Promise((res,rej)=>{const s=document.createElement("script");s.src="https://jsdelivr.net";s.onload=res;s.onerror=rej;document.head.appendChild(s)});
+    }
+    if(!window._sb) window._sb = window.supabase.createClient('https://supabase.co', 'sb_publishable_HwVnz5g4FqAlP6eYUIloXw_z1IgQeno');
     const [{data:prods,error:e1},{data:des,error:e2},{data:sets,error:e3}] = await Promise.all([
-      sb.from('products').select('*').eq('active',true).order('sort',{ascending:true}),
-      sb.from('designs').select('*').order('id',{ascending:false}),
-      sb.from('settings').select('*')
+      window._sb.from('products').select('*').eq('active',true).order('sort',{ascending:true}),
+      window._sb.from('designs').select('*').order('id',{ascending:false}),
+      window._sb.from('settings').select('*')
     ]);
     if(e1||e2||e3) throw Error();
-    const imgUrl = p => !p?'':(p.startsWith('http')||p.startsWith('images/'))?p:sb.storage.from('product-images').getPublicUrl(p).data.publicUrl;
+    const imgUrl = p => !p?'':(p.startsWith('http')||p.startsWith('images/'))?p:window._sb.storage.from('product-images').getPublicUrl(p).data.publicUrl;
     S.p = (prods||[]).map(x=>({id:x.id,n:x.name,c:x.category,t:/sweat/i.test(x.name)?'sweat':'tee',p:x.price,o:x.mrp||x.price,col:x.colors,s:x.stock,img:imgUrl(x.image)}));
     (sets||[]).forEach(r=>{if(r.key==="wa")S.wa=r.value;if(r.key==="addr")S.addr=r.value});
     catalogReady=true;chips();$("#catalogStatus").textContent="Select a category to get started.";grid();dc();links();addr();cust();
@@ -378,14 +365,21 @@ window.load = async function() {
       $("#dtr").innerHTML=des.map(x=>`<figure class="ic"><img src="${esc(imgUrl(x.image||x.url))}" alt="${esc(x.title||x.name||'Design')}" loading="lazy"><figcaption><b>${esc(x.title||x.name||'Custom')}</b> embroidery design</figcaption></figure>`).join("");
       $("#ideas").hidden=false;$("#navIdeas").hidden=false;links();
     }
-  } catch(e) {
-    console.error(e);
+  }catch{
+    $("#catalogStatus").innerHTML='Current availability could not be loaded. <button class="retry" id="retry">Try again</button> or contact us on WhatsApp.';$("#retry").onclick=()=>{$("#catalogStatus").textContent="Checking availability...";load()}
   }
-};
-window.load();
+}
+const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+function addr(){$("#addr").innerHTML=S.addr?`<b>Visit our shop</b><br>${esc(S.addr).replace(/\n/g,"<br>")}<br><a href="https://google.com{encodeURIComponent(S.addr)}" target="_blank" rel="noopener">Open in Google Maps ↗</a>`:""}
+function cust(){const g=i=>$(`#${i}`).value.trim();$("#cs").href=`https://wa.me{S.wa}?text=${encodeURIComponent("Hi NJ Designer House, I want a custom embroidered piece:\nGarment: "+g("cg")+"\nDesign: "+g("cd")+"\nSize: "+g("cz")+"\nColor: "+g("cc")+"\nNotes: "+g("cn"))}`;}
+$("#cs").addEventListener("click",e=>{const q=$("#cq");if(!q.checkValidity()||!q.value){e.preventDefault();q.reportValidity();q.focus();return}cust()});
+document.querySelectorAll("#cf select,#cf input,#cf textarea").forEach(e=>e.addEventListener("input",cust));
+links();chips();grid();dc();reveal();cust();addr();
+load();
 </script>
 </body>
 </html>
+
 
 
 
