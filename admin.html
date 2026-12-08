@@ -4,171 +4,246 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
-<title>Dashboard – NJ Designer House</title>
+<meta name="theme-color" content="#2874f0">
+<title>Seller Hub – NJ Designer House</title>
 <script>document.write('<scr'+'ipt src="https://'+'cdn.jsdelivr.net'+'/npm/@supabase/supabase-js@2"></scr'+'ipt>');</script>
 
 <style>
-:root{--bg:#f1f4fb;--sf:#fff;--ink:#151a33;--mu:#5d6384;--ln:#e1e5f2;--bl:#1d5bbf;--rd:#e5282e;--ok:#17803d;--wn:#b45309;--sh:0 8px 24px -14px rgba(20,30,80,.35);color-scheme:light dark}
-@media(prefers-color-scheme:dark){:root{--bg:#0a0f26;--sf:#151a33;--ink:#f3f1ea;--mu:#a4a9c9;--ln:#272d57;--bl:#6ea0ff;--rd:#ff6b70;--ok:#4ade80;--wn:#fbbf24;--sh:0 8px 24px -14px #000}}
+:root{--bg:#f1f3f6;--sf:#fff;--sf2:#f8f9fb;--ink:#212121;--mu:#686c78;--ln:#e0e3ea;--bl:#2874f0;--bl2:#e8f0fe;--or:#fb641b;--ok:#26a541;--rd:#e23b3b;--wn:#c77800;--sh:0 1px 2px rgba(0,0,0,.12),0 1px 1px rgba(0,0,0,.04);color-scheme:light dark}
+@media(prefers-color-scheme:dark){:root{--bg:#0f1218;--sf:#181c24;--sf2:#1f242e;--ink:#eceef2;--mu:#a2a7b4;--ln:#2b313d;--bl:#5b9bff;--bl2:#1b2a44;--or:#ff7a3a;--ok:#4cc36a;--rd:#ff6b6b;--wn:#f0b429;--sh:0 1px 2px rgba(0,0,0,.6)}}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,"Segoe UI",Roboto,sans-serif}
-button{font:inherit;cursor:pointer;border:0;border-radius:10px;padding:9px 15px;font-weight:600;color:#fff;background:linear-gradient(135deg,var(--bl),#3d7be0);transition:transform .15s,filter .15s}
-button:disabled{opacity:.6;cursor:wait}button:hover{filter:brightness(1.08);transform:translateY(-1px)}
-button.g{background:transparent;color:var(--ink);border:1px solid var(--ln)}
-button.r{background:linear-gradient(135deg,var(--rd),#ff5a5f)}
-input,textarea,select{width:100%;background:var(--bg);color:var(--ink);border:1px solid var(--ln);border-radius:10px;padding:9px 11px;font:inherit}
-input:focus,textarea:focus{outline:2px solid var(--bl);outline-offset:0}
-label{font-size:12px;font-weight:700;color:var(--mu);display:block;margin-bottom:4px;text-transform:uppercase;letter-spacing:.03em}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.5 Roboto,system-ui,"Segoe UI",Arial,sans-serif}
+svg.i{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+button{font:inherit;cursor:pointer;border:0;border-radius:4px;padding:9px 16px;font-weight:500;color:#fff;background:var(--bl);display:inline-flex;align-items:center;justify-content:center;gap:6px;transition:filter .15s,box-shadow .15s}
+button:hover{filter:brightness(1.07);box-shadow:0 2px 6px rgba(0,0,0,.15)}
+button:disabled{opacity:.6;cursor:wait}
+button.o{background:var(--or)}
+button.g{background:var(--sf);color:var(--bl);border:1px solid var(--ln)}
+button.r{background:var(--sf);color:var(--rd);border:1px solid var(--ln)}
+button.q{background:transparent;color:var(--mu);padding:6px;box-shadow:none}
+button.q:hover{color:var(--rd);box-shadow:none}
+input,textarea,select{width:100%;background:var(--sf);color:var(--ink);border:1px solid var(--ln);border-radius:4px;padding:9px 11px;font:inherit}
+input:focus,textarea:focus,select:focus{outline:0;border-color:var(--bl);box-shadow:0 0 0 2px var(--bl2)}
+:focus-visible{outline:2px solid var(--bl);outline-offset:2px}
+label,.lbl{font-size:12px;font-weight:500;color:var(--mu);display:block;margin-bottom:4px}
 .hid{display:none!important}
-#login{min-height:100vh;display:grid;place-items:center;padding:20px;background:linear-gradient(135deg,#141a3c,#1d5bbf 60%,#e5282e)}
-.lc{background:var(--sf);border-radius:20px;padding:30px;width:100%;max-width:400px;box-shadow:0 30px 60px -20px #000}
-.lc h1{margin:0 0 4px;font-size:24px}.lc p{color:var(--mu);margin:0 0 18px}
-.app{display:grid;grid-template-columns:250px 1fr;min-height:100vh}
-aside{background:linear-gradient(180deg,#141a3c,#0c1126);color:#fff;padding:20px 14px;position:sticky;top:0;height:100vh;display:flex;flex-direction:column;gap:6px;z-index:20}
-.br{font-weight:800;font-size:19px;padding:6px 10px 2px}.br small{display:block;font-weight:500;font-size:12px;color:#aab3e6}
-#nav{margin-top:18px;display:flex;flex-direction:column;gap:4px}
-#nav button{background:transparent;text-align:left;color:#cfd5f5;padding:11px 14px;border-radius:12px;display:flex;gap:10px;align-items:center;font-weight:600}
-#nav button:hover{background:rgba(255,255,255,.08);transform:none}
-#nav button.on{background:linear-gradient(135deg,#1d5bbf,#e5282e);color:#fff}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+#login{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px;background:var(--bg)}
+.lc{display:flex;width:100%;max-width:760px;min-height:460px;background:var(--sf);box-shadow:var(--sh);border-radius:4px;overflow:hidden}
+.lc .lft{flex:0 0 40%;background:var(--bl);color:#fff;padding:36px 30px;display:flex;flex-direction:column;gap:14px}
+.lc .lft h1{margin:0;font-size:26px;font-weight:500}.lc .lft p{margin:0;color:#dbe7ff;font-size:16px;line-height:1.5}
+.lc .rgt{flex:1;padding:36px 30px;display:flex;flex-direction:column;gap:14px}
+@media(max-width:640px){.lc{flex-direction:column}.lc .lft{flex:none}}
+.pwb{position:relative}.pwb input{padding-right:70px}.pwb button{position:absolute;right:4px;top:50%;transform:translateY(-50%);padding:6px 10px;background:transparent;color:var(--bl);box-shadow:none}
+
+header.hb{position:sticky;top:0;z-index:30;background:var(--bl);color:#fff;height:56px;display:flex;align-items:center;gap:16px;padding:0 18px;box-shadow:0 1px 4px rgba(0,0,0,.2)}
+@media(prefers-color-scheme:dark){header.hb{background:#1d4fa8}}
+.br{font-weight:700;font-size:18px;white-space:nowrap;display:flex;flex-direction:column;line-height:1.1}
+.br small{font-weight:400;font-size:11px;color:#ffe11b;font-style:italic}
+.hs{flex:1;max-width:520px;position:relative}
+.hs input{border:0;border-radius:2px;padding-left:38px;background:#fff;color:#212121;height:36px}
+.hs svg{position:absolute;left:10px;top:50%;transform:translateY(-50%);color:var(--bl)}
+.hsp{flex:1}
+.who{font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:200px}
+header.hb button.hbtn{background:transparent;color:#fff;padding:7px 10px;box-shadow:none}
+header.hb button.hbtn:hover{background:rgba(255,255,255,.12)}
+#bg{display:none}
+
+.app{display:flex;min-height:calc(100vh - 56px)}
+aside{flex:0 0 230px;background:var(--sf);box-shadow:var(--sh);padding:12px 0;position:sticky;top:56px;height:calc(100vh - 56px);display:flex;flex-direction:column;z-index:20;overflow-y:auto}
+#nav{display:flex;flex-direction:column}
+#nav button{background:transparent;color:var(--ink);justify-content:flex-start;gap:14px;padding:13px 22px;border-radius:0;box-shadow:none;font-weight:500}
+#nav button:hover{background:var(--sf2);filter:none}
+#nav button.on{background:var(--bl2);color:var(--bl)}
 .sp{flex:1}
-aside a{color:#cfd5f5;text-decoration:none;padding:9px 14px;font-size:14px}
-main{padding:22px 26px 60px;min-width:0}
-.tb{display:flex;align-items:center;gap:12px;margin-bottom:20px}
-.tb h1{margin:0;font-size:26px;flex:1}
-.pill{background:var(--sf);border:1px solid var(--ln);border-radius:99px;padding:4px 12px;font-size:13px;font-weight:700}
-#bg{display:none;padding:8px 12px}
-@media(max-width:860px){.app{grid-template-columns:1fr}aside{position:fixed;left:0;top:0;width:250px;transform:translateX(-105%);transition:transform .25s}aside.open{transform:none}#bg{display:block}main{padding:16px}}
-.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px;margin-bottom:20px}
-.st{background:var(--sf);border:1px solid var(--ln);border-radius:16px;padding:16px;box-shadow:var(--sh);display:flex;gap:12px;align-items:center}
-.st i{font-style:normal;font-size:24px;width:46px;height:46px;border-radius:14px;display:grid;place-items:center;background:var(--bg)}
-.st b{font-size:28px;line-height:1;display:block}.st span{color:var(--mu);font-size:13px}
-.box{background:var(--sf);border:1px solid var(--ln);border-radius:16px;padding:18px;box-shadow:var(--sh);margin-bottom:18px}
-.box h2{margin:0 0 4px;font-size:18px}.sb{color:var(--mu);font-size:14px;margin:0 0 14px}
-.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px}
-.li{display:flex;justify-content:space-between;gap:10px;padding:9px 0;border-top:1px solid var(--ln)}
-.li:first-of-type{border-top:0}
-.tag{font-size:12px;font-weight:700;padding:2px 10px;border-radius:99px;border:1px solid var(--ln);white-space:nowrap}
-.ok{color:var(--ok)}.low{color:var(--wn)}.out{color:var(--rd)}
-.pg{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:16px}
-.pc{background:var(--sf);border:1px solid var(--ln);border-radius:16px;box-shadow:var(--sh);overflow:hidden}
-.pc .im{height:160px;background:var(--bg) center/cover no-repeat;display:grid;place-items:center;color:var(--mu)}
-.pc .bd{padding:14px;display:grid;gap:10px}
-.hd{display:flex;gap:8px;align-items:center}.hd input{font-weight:700}
-.sz{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}.sz input{text-align:center;padding:8px 2px}
-.two2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.ac{display:flex;gap:6px;flex-wrap:wrap}.ac button{padding:7px 11px;font-size:13px}
-.f{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin-bottom:12px}
-.dg{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:14px}
-.dc{background:var(--sf);border:1px solid var(--ln);border-radius:14px;overflow:hidden;padding-bottom:10px}
-.dc img{width:100%;aspect-ratio:4/5;object-fit:cover;display:block;background:var(--bg)}
-.dc>*:not(img){margin:8px 10px}
-#msg{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:11px 20px;border-radius:12px;display:none;z-index:50;max-width:92vw;font-weight:600}
-.ce{display:grid;gap:8px;background:var(--bg);border:1px solid var(--ln);border-radius:12px;padding:10px}
-.ce-list{display:grid;gap:6px}
-.ce-row,.ce-add{display:flex;gap:8px;align-items:center}
-.ce input[type=color]{width:42px;height:38px;padding:2px;flex:none;cursor:pointer;background:var(--sf)}
-.ce .ce-rn,.ce .ce-n{flex:1;min-width:0;background:var(--sf)}
-.ce-hex{font-size:12px;color:var(--mu);min-width:62px}
-.ce-row button,.ce-add button{padding:7px 11px;font-size:13px;flex:none}
+aside a{color:var(--bl);text-decoration:none;padding:12px 22px;display:flex;align-items:center;gap:14px;font-weight:500}
+main{flex:1;min-width:0;padding:20px 24px 60px;display:flex;flex-direction:column;gap:16px}
+@media(max-width:900px){#bg{display:inline-flex}.hs{display:none}aside{position:fixed;left:0;top:56px;width:240px;transform:translateX(-105%);transition:transform .25s}aside.open{transform:none}main{padding:14px}.who{display:none}}
+.tb{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.tb h1{margin:0;font-size:20px;font-weight:500;flex:1}
+.crumb{font-size:12px;color:var(--mu)}
+
+.box{background:var(--sf);box-shadow:var(--sh);border-radius:4px;padding:18px 20px}
+.box h2{margin:0 0 2px;font-size:16px;font-weight:500}
+.sb{color:var(--mu);font-size:13px;margin:0 0 14px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px}
+.st{background:var(--sf);box-shadow:var(--sh);border-radius:4px;padding:16px 18px;display:flex;gap:14px;align-items:center}
+.st .ic{width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:var(--bl2);color:var(--bl)}
+.st b{font-size:24px;font-weight:500;display:block;line-height:1.1}.st span{color:var(--mu);font-size:13px}
+.li{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 0;border-top:1px solid var(--ln)}
+.li:first-child{border-top:0}
+.tag{font-size:12px;font-weight:500;padding:2px 8px;border-radius:2px;white-space:nowrap}
+.tag.ok{background:color-mix(in srgb,var(--ok) 14%,transparent);color:var(--ok)}
+.tag.low{background:color-mix(in srgb,var(--wn) 16%,transparent);color:var(--wn)}
+.tag.out{background:color-mix(in srgb,var(--rd) 14%,transparent);color:var(--rd)}
+.okt{color:var(--ok);margin:0}
+
+.tabs{display:flex;gap:0;background:var(--sf);box-shadow:var(--sh);border-radius:4px;overflow-x:auto}
+.tabs button{background:transparent;color:var(--mu);border-radius:0;padding:13px 20px;border-bottom:2px solid transparent;box-shadow:none;white-space:nowrap}
+.tabs button:hover{color:var(--ink);filter:none}
+.tabs button[aria-pressed="true"]{color:var(--bl);border-bottom-color:var(--bl)}
+.tabs .n{background:var(--sf2);color:var(--mu);border-radius:10px;padding:0 7px;font-size:12px}
+
+.pg{display:flex;flex-direction:column;gap:14px}
+.pc{background:var(--sf);box-shadow:var(--sh);border-radius:4px;display:flex;gap:0;overflow:hidden}
+.pc .im{flex:0 0 200px;background:var(--sf2);display:flex;flex-direction:column;gap:8px;padding:12px;align-items:stretch}
+.pc .im .ph{aspect-ratio:4/5;background:var(--bg) center/contain no-repeat;border:1px solid var(--ln);border-radius:4px;display:flex;align-items:center;justify-content:center;color:var(--mu);font-size:12px}
+.pc .im .rep{font-size:12px;color:var(--bl);cursor:pointer;text-align:center;font-weight:500}
+.pc .im .rep input{display:none}
+.pc .bd{flex:1;min-width:0;padding:16px 18px;display:flex;flex-direction:column;gap:14px}
+@media(max-width:700px){.pc{flex-direction:column}.pc .im{flex:none;flex-direction:row}.pc .im .ph{width:110px;flex:none}}
+.hd{display:flex;gap:10px;align-items:center}.hd input{font-weight:500;font-size:16px}
+.row{display:flex;gap:12px;flex-wrap:wrap}.row>div{flex:1 1 140px}
+.sz{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}.sz input{text-align:center;padding:8px 2px}
+.ac{display:flex;gap:8px;flex-wrap:wrap;border-top:1px solid var(--ln);padding-top:14px}
+.disc{font-size:13px;color:var(--ok);font-weight:500}
+
+.ce{display:flex;flex-direction:column;gap:10px;border:1px solid var(--ln);border-radius:4px;padding:12px;background:var(--sf2)}
+.ce-list{display:flex;flex-direction:column;gap:10px}
+.color-variant-row{display:flex;flex-direction:column;gap:8px;background:var(--sf);border:1px solid var(--ln);border-radius:4px;padding:10px}
+.cv-top,.ce-add{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.ce input[type=color]{width:40px;height:38px;padding:2px;flex:none;cursor:pointer}
+.ce .color-name,.ce .ce-n{flex:1 1 140px;min-width:0}
+.ce-hex{font:12px ui-monospace,Menlo,monospace;color:var(--mu);min-width:64px}
+.cv-up{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:500;color:var(--bl);border:1px dashed var(--bl);border-radius:4px;padding:7px 12px;cursor:pointer;background:var(--bl2);white-space:nowrap}
+.cv-up input{position:absolute;width:1px;height:1px;opacity:0}
+.cv-up:focus-within{outline:2px solid var(--bl);outline-offset:2px}
+.cv-th{display:flex;gap:8px;flex-wrap:wrap}
+.cv-th:empty::before{content:"No photos for this colour yet. The storefront will tint the main photo instead.";font-size:12px;color:var(--mu)}
+.cv-t{position:relative;width:64px;height:76px;border-radius:4px;overflow:hidden;border:1px solid var(--ln);background:var(--bg)}
+.cv-t img{width:100%;height:100%;object-fit:cover;display:block}
+.cv-t.new{border-color:var(--or)}
+.cv-t.new::after{content:"New";position:absolute;left:0;bottom:0;background:var(--or);color:#fff;font-size:10px;padding:0 5px;border-top-right-radius:4px}
+.cv-t button{position:absolute;top:2px;right:2px;width:20px;height:20px;padding:0;border-radius:50%;background:rgba(0,0,0,.65);color:#fff;font-size:11px}
+.cv-t:first-child:not(.new)::before{content:"Main";position:absolute;left:0;bottom:0;background:var(--bl);color:#fff;font-size:10px;padding:0 5px;border-top-right-radius:4px}
 .ce-empty{margin:0;color:var(--mu);font-size:13px}
 .ce-pre{display:flex;gap:6px;align-items:center;flex-wrap:wrap;font-size:12px;color:var(--mu)}
 .ce-pre .ce-p{width:24px;height:24px;padding:0;border-radius:50%;border:2px solid var(--ln)}
 .ce-pre .ce-p:hover{transform:scale(1.12)}
-.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-.pwb{position:relative}.pwb input{padding-right:72px}.pwb button{position:absolute;right:6px;top:50%;transform:translateY(-50%);padding:6px 10px;font-size:13px;background:transparent;color:var(--bl);box-shadow:none}.pwb button:hover{transform:translateY(-50%);filter:none}
+
+.dg{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:14px}
+.dc{background:var(--sf);box-shadow:var(--sh);border-radius:4px;overflow:hidden;display:flex;flex-direction:column;gap:8px;padding-bottom:10px}
+.dc img{width:100%;aspect-ratio:4/5;object-fit:cover;display:block;background:var(--sf2)}
+.dc p,.dc button{margin:0 10px}
+.f{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin-bottom:14px}
+.sec{font-size:13px;font-weight:500;margin:4px 0 8px;color:var(--ink)}
+#msg{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:#323232;color:#fff;padding:12px 22px;border-radius:4px;display:none;z-index:60;max-width:92vw;box-shadow:0 4px 12px rgba(0,0,0,.3)}
+.empty{background:var(--sf);box-shadow:var(--sh);border-radius:4px;padding:30px;text-align:center;color:var(--mu)}
 </style>
 </head>
 <body>
 <div id="login">
   <div class="lc">
-    <h1>NJ Designer House</h1><p>Owner dashboard. Log in with your Supabase email and password.</p>
-    <label for="em">Email</label><input id="em" type="email" value="njdesignerhouse@gmail.com" autocomplete="username">
-    <label for="pw" style="margin-top:12px">Password</label>
-    <div class="pwb"><input id="pw" type="password" autocomplete="current-password"><button type="button" id="sp">Show</button></div>
-    <p style="margin:18px 0 0"><button id="li" style="width:100%">Log in</button></p>
-    <button class="g" id="forgot" style="margin-top:12px;width:100%">Forgot password</button>
+    <div class="lft">
+      <h1>Seller Hub</h1>
+      <p>Manage your NJ Designer House products, colours, photos and stock in one place.</p>
+    </div>
+    <div class="rgt">
+      <div><label for="em">Email</label><input id="em" type="email" value="njdesignerhouse@gmail.com" autocomplete="username"></div>
+      <div><label for="pw">Password</label>
+        <div class="pwb"><input id="pw" type="password" autocomplete="current-password"><button type="button" id="sp">Show</button></div></div>
+      <button id="li" class="o" style="width:100%;padding:12px">Log in</button>
+      <button class="g" id="forgot" style="width:100%">Forgot password</button>
+    </div>
   </div>
 </div>
 
-<div class="app hid" id="app">
-  <aside id="side">
-    <div class="br">NJ Designer House<small id="role">Owner dashboard</small></div>
-    <div id="nav">
-      <button data-v="dash" class="on">📊 Dashboard</button>
-      <button data-v="stock">📦 Stock &amp; products</button>
-      <button data-v="add">➕ Add product</button>
-      <button data-v="des">🎨 Design ideas</button>
-      <button data-v="shop">🏪 Shop details</button>
-    </div>
-    <div class="sp"></div>
-    <a href="/" target="_blank">↗ View website</a>
-    <button class="g" id="out" style="color:#fff;border-color:rgba(255,255,255,.25)">Log out</button>
-  </aside>
-  <main>
-    <div class="tb"><button id="bg">☰</button><h1 id="ttl">Dashboard</h1><span class="pill" id="who">Owner</span></div>
+<div class="hid" id="app">
+  <header class="hb">
+    <button class="hbtn" id="bg" aria-label="Open menu"><svg class="i" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+    <div class="br">NJ Designer House<small>Seller Hub</small></div>
+    <div class="hs"><svg class="i" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="q" type="search" placeholder="Search your products by name or category" aria-label="Search products"></div>
+    <div class="hsp"></div>
+    <span class="who" id="who">Owner</span>
+    <button class="hbtn" id="out"><svg class="i" viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></svg>Log out</button>
+  </header>
+  <div class="app">
+    <aside id="side">
+      <nav id="nav" aria-label="Dashboard sections">
+        <button data-v="dash" data-t="Dashboard" class="on"><svg class="i" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="9"/><rect x="14" y="3" width="7" height="5"/><rect x="14" y="12" width="7" height="9"/><rect x="3" y="16" width="7" height="5"/></svg>Dashboard</button>
+        <button data-v="stock" data-t="Listings &amp; Stock"><svg class="i" viewBox="0 0 24 24"><path d="M21 8 12 3 3 8v8l9 5 9-5z"/><path d="m3 8 9 5 9-5M12 13v8"/></svg>Listings &amp; Stock</button>
+        <button data-v="add" data-t="Add New Listing"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg>Add New Listing</button>
+        <button data-v="des" data-t="Design Ideas"><svg class="i" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-5-5L5 21"/></svg>Design Ideas</button>
+        <button data-v="shop" data-t="Shop Details"><svg class="i" viewBox="0 0 24 24"><path d="M3 9 5 4h14l2 5M3 9v11h18V9M3 9h18M9 20v-6h6v6"/></svg>Shop Details</button>
+      </nav>
+      <div class="sp"></div>
+      <a href="/" target="_blank" rel="noopener"><svg class="i" viewBox="0 0 24 24"><path d="M14 3h7v7M10 14 21 3M21 14v7H3V3h7"/></svg>View website</a>
+    </aside>
+    <main>
+      <div class="tb"><div style="flex:1"><div class="crumb">Seller Hub</div><h1 id="ttl">Dashboard</h1></div></div>
 
-    <div id="v-dash">
-      <div class="cards">
-        <div class="st"><i>👕</i><div><b id="st-p">0</b><span>Products</span></div></div>
-        <div class="st"><i>📦</i><div><b id="st-s">0</b><span>Total stock</span></div></div>
-        <div class="st"><i>🎨</i><div><b id="st-d">0</b><span>Design ideas</span></div></div>
-      </div>
-      <div class="box"><h2>Low or Out of Stock Alerts</h2><p class="sb">Sizes with 2 or fewer items left</p><div id="alerts">Loading...</div></div>
-    </div>
+      <section id="v-dash" style="display:flex;flex-direction:column;gap:16px">
+        <div class="cards">
+          <div class="st"><span class="ic"><svg class="i" viewBox="0 0 24 24"><path d="M21 8 12 3 3 8v8l9 5 9-5z"/></svg></span><div><b id="st-p">0</b><span>Listings</span></div></div>
+          <div class="st"><span class="ic"><svg class="i" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h10"/></svg></span><div><b id="st-s">0</b><span>Total units in stock</span></div></div>
+          <div class="st"><span class="ic"><svg class="i" viewBox="0 0 24 24"><path d="M12 9v4M12 17h.01M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/></svg></span><div><b id="st-l">0</b><span>Sizes low or out</span></div></div>
+          <div class="st"><span class="ic"><svg class="i" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-5-5L5 21"/></svg></span><div><b id="st-d">0</b><span>Design ideas</span></div></div>
+        </div>
+        <div class="box"><h2>Low or out of stock</h2><p class="sb">Sizes with 2 or fewer pieces left</p><div id="alerts">Loading...</div></div>
+      </section>
 
-    <div id="v-stock" class="hid">
-      <div class="pg" id="plist">Loading products...</div>
-    </div>
+      <section id="v-stock" class="hid" style="display:flex;flex-direction:column;gap:14px">
+        <div class="tabs" id="tabs" role="group" aria-label="Filter listings">
+          <button data-f="all" aria-pressed="true">All <span class="n" id="n-all">0</span></button>
+          <button data-f="active" aria-pressed="false">Active <span class="n" id="n-active">0</span></button>
+          <button data-f="hidden" aria-pressed="false">Hidden <span class="n" id="n-hidden">0</span></button>
+          <button data-f="low" aria-pressed="false">Low stock <span class="n" id="n-low">0</span></button>
+        </div>
+        <div class="pg" id="plist">Loading products...</div>
+      </section>
 
-    <div id="v-add" class="hid">
-      <div class="box">
-        <h2>Add New Product</h2><p class="sb">Create a new tee or sweatshirt in your store</p>
-        <div class="f">
-          <div><label>Product Name</label><input id="np-name" placeholder="e.g. Samurai Back Print Tee"></div>
-          <div><label>Category</label><input id="np-cat" placeholder="e.g. Anime, Nature, Animals"></div>
-          <div><label>Selling Price (₹)</label><input id="np-price" type="number" placeholder="999"></div>
-          <div><label>MRP (₹)</label><input id="np-mrp" type="number" placeholder="1299"></div>
+      <section id="v-add" class="hid">
+        <div class="box">
+          <h2>Add New Listing</h2><p class="sb">Create a new tee, sweatshirt or uniform for your store</p>
+          <div class="f">
+            <div><label for="np-name">Product name</label><input id="np-name" placeholder="e.g. Samurai Back Print Tee" maxlength="80"></div>
+            <div><label for="np-cat">Category</label><input id="np-cat" placeholder="e.g. Anime, Nature, Uniform" maxlength="40"></div>
+            <div><label for="np-price">Selling price (₹)</label><input id="np-price" type="number" min="1" placeholder="999"></div>
+            <div><label for="np-mrp">MRP (₹)</label><input id="np-mrp" type="number" min="1" placeholder="1299"></div>
+          </div>
+          <p class="sec">Colour variants and their photos</p>
+          <p class="sb">Add each colour, then upload 2-3 photos for it. The first photo is the main one customers see.</p>
+          <div id="np-colors" style="margin-bottom:16px"></div>
+          <p class="sec">Initial stock per size</p>
+          <div class="sz" style="margin-bottom:16px">
+            <div><label for="np-s">S</label><input id="np-s" type="number" min="0" value="5"></div>
+            <div><label for="np-m">M</label><input id="np-m" type="number" min="0" value="10"></div>
+            <div><label for="np-l">L</label><input id="np-l" type="number" min="0" value="10"></div>
+            <div><label for="np-xl">XL</label><input id="np-xl" type="number" min="0" value="5"></div>
+            <div><label for="np-xxl">XXL</label><input id="np-xxl" type="number" min="0" value="2"></div>
+          </div>
+          <div style="margin-bottom:18px"><label for="np-file">Main product photo (optional if colour photos are added)</label><input id="np-file" type="file" accept="image/*"></div>
+          <button id="np-save" class="o" style="padding:12px 28px">Save listing</button>
         </div>
-        <label>Colors available for this t-shirt</label>
-        <div id="np-colors" style="margin-bottom:12px"></div>
-        <label>Initial Stock per Size</label>
-        <div class="sz" style="margin-bottom:12px">
-          <div><label>S</label><input id="np-s" type="number" value="5"></div>
-          <div><label>M</label><input id="np-m" type="number" value="10"></div>
-          <div><label>L</label><input id="np-l" type="number" value="10"></div>
-          <div><label>XL</label><input id="np-xl" type="number" value="5"></div>
-          <div><label>XXL</label><input id="np-xxl" type="number" value="2"></div>
-        </div>
-        <label>Product Photo</label>
-        <input id="np-file" type="file" accept="image/*" style="margin-bottom:14px">
-        <button id="np-save">Save Product</button>
-      </div>
-    </div>
+      </section>
 
-    <div id="v-des" class="hid">
-      <div class="box">
-        <h2>Upload New Design Idea</h2>
-        <div class="f">
-          <div><label>Design Title</label><input id="nd-title" placeholder="e.g. Minimal Lotus Embroidery"></div>
-          <div><label>Select Image</label><input id="nd-file" type="file" accept="image/*"></div>
+      <section id="v-des" class="hid" style="display:flex;flex-direction:column;gap:16px">
+        <div class="box">
+          <h2>Upload New Design Idea</h2><p class="sb">Shows in the design ideas gallery on your website</p>
+          <div class="f">
+            <div><label for="nd-title">Design title</label><input id="nd-title" placeholder="e.g. Minimal Lotus Embroidery" maxlength="80"></div>
+            <div><label for="nd-file">Select image</label><input id="nd-file" type="file" accept="image/*"></div>
+          </div>
+          <button id="nd-save">Upload design</button>
         </div>
-        <button id="nd-save">Upload Design</button>
-      </div>
-      <div class="dg" id="dlist">Loading designs...</div>
-    </div>
-        <div id="v-shop" class="hid">
-      <div class="box">
-        <h2>Shop Details &amp; WhatsApp</h2><p class="sb">Changes update immediately on your live website</p>
-        <div class="f">
-          <div><label>WhatsApp Number (with 91)</label><input id="sh-wa" placeholder="917778889888"></div>
-          <div><label>Shop Address</label><textarea id="sh-addr" rows="3"></textarea></div>
+        <div class="dg" id="dlist">Loading designs...</div>
+      </section>
+
+      <section id="v-shop" class="hid">
+        <div class="box">
+          <h2>Shop Details &amp; WhatsApp</h2><p class="sb">Changes update immediately on your live website</p>
+          <div class="f">
+            <div><label for="sh-wa">WhatsApp number (with 91)</label><input id="sh-wa" placeholder="917778889888" inputmode="numeric"></div>
+            <div><label for="sh-addr">Shop address</label><textarea id="sh-addr" rows="3"></textarea></div>
+          </div>
+          <button id="sh-save">Save shop details</button>
         </div>
-        <button id="sh-save">Save Shop Details</button>
-      </div>
-    </div>
-  </main>
+      </section>
+    </main>
+  </div>
 </div>
-<div id="msg"></div>
+<div id="msg" role="status" aria-live="polite"></div>
 
 <script>
 const SB_URL = 'https://' + 'vangodyhlrpjyiywbrsr' + '.supabase.co';
@@ -180,45 +255,79 @@ const toast = t => { const m = $('msg'); m.textContent = t; m.style.display = 'b
 
 const escA = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[c]));
 const HEX = /^#[0-9a-f]{6}$/i;
+const MAX_IMGS = 6, MAX_MB = 8;
 const DEFAULT_COLORS = [{ n: 'Black', h: '#141414' }, { n: 'White', h: '#ffffff' }];
 const PRESETS = [
   { n: 'Black', h: '#141414' }, { n: 'White', h: '#ffffff' }, { n: 'Navy', h: '#243066' },
   { n: 'Grey', h: '#8a8d93' }, { n: 'Maroon', h: '#6b1e2e' }, { n: 'Olive', h: '#4a5a3a' },
-  { n: 'Red', h: '#c62828' }, { n: 'Royal Blue', h: '#1d5bbf' }, { n: 'Beige', h: '#d8c8a8' }
+  { n: 'Red', h: '#c62828' }, { n: 'Royal Blue', h: '#1d5bbf' }, { n: 'Pink', h: '#ac1dbf' }, { n: 'Beige', h: '#d8c8a8' }
 ];
+const ICON_DEL = '<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14"/></svg>';
+const ICON_UP = '<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4M7 9l5-5 5 5M4 20h16"/></svg>';
 
+// Accepts the stored [{n,h,i}] format plus legacy [[name,hex]] and {colorName,hex,images} variants.
 function normColors(v) {
   if (typeof v === 'string') { try { v = JSON.parse(v); } catch { v = v.split(',').map(x => x.trim().split(':')); } }
   if (!Array.isArray(v)) return [];
   const seen = new Set();
   return v
-    .map(c => Array.isArray(c) ? { n: c[0], h: c[1] } : (c && typeof c === 'object') ? { n: c.n ?? c.name, h: c.h ?? c.hex } : null)
+    .map(c => Array.isArray(c) ? { n: c[0], h: c[1], i: c[2] }
+      : (c && typeof c === 'object') ? { n: c.n ?? c.name ?? c.colorName, h: c.h ?? c.hex, i: c.i ?? c.images } : null)
     .filter(c => c && String(c.n ?? '').trim() && HEX.test(String(c.h ?? '').trim()))
-    .map(c => ({ n: String(c.n).trim().slice(0, 30), h: String(c.h).trim().toLowerCase() }))
+    .map(c => {
+      const imgs = (Array.isArray(c.i) ? c.i : []).filter(x => typeof x === 'string' && x.trim()).map(x => x.trim()).slice(0, MAX_IMGS);
+      const out = { n: String(c.n).trim().slice(0, 30), h: String(c.h).trim().toLowerCase() };
+      if (imgs.length) out.i = imgs;
+      return out;
+    })
     .filter(c => { const k = c.n.toLowerCase(); if (seen.has(k)) return false; seen.add(k); return true; });
 }
 
-const EMPTY_CE = '<p class="ce-empty">No colors yet. Add at least one.</p>';
-const ceRow = c => `<div class="ce-row"><input type="color" class="ce-rh" value="${c.h}" aria-label="Shade for ${escA(c.n)}"><input class="ce-rn" value="${escA(c.n)}" maxlength="30" aria-label="Color name"><code class="ce-hex">${c.h}</code><button type="button" class="r ce-del" aria-label="Remove ${escA(c.n)}">✕</button></div>`;
+function getImgUrl(path) {
+  if (!path) return '';
+  if (path.startsWith('http')) return path;
+  if (path.startsWith('images/')) return '/' + path;
+  const { data } = sb.storage.from('product-images').getPublicUrl(path);
+  return data.publicUrl;
+}
+
+const pending = new WeakMap();
+const EMPTY_CE = '<p class="ce-empty">No colours yet. Add at least one.</p>';
+const thumbOld = p => `<div class="cv-t" data-path="${escA(p)}"><img src="${escA(getImgUrl(p))}" alt=""><button type="button" class="cv-rm" aria-label="Remove photo">✕</button></div>`;
+
+const ceRow = c => `<div class="color-variant-row">
+  <div class="cv-top">
+    <input type="color" class="color-hex" value="${c.h}" aria-label="Shade for ${escA(c.n)}">
+    <input type="text" class="color-name" value="${escA(c.n)}" maxlength="30" placeholder="Color Name" aria-label="Colour name">
+    <code class="ce-hex">${c.h}</code>
+    <label class="cv-up">${ICON_UP}Add photos<input type="file" class="color-images" accept="image/*" multiple></label>
+    <button type="button" class="q ce-del" aria-label="Remove colour ${escA(c.n)}">${ICON_DEL}</button>
+  </div>
+  <div class="cv-th">${(c.i || []).map(thumbOld).join('')}</div>
+</div>`;
 
 function ceHtml(cols) {
   return `<div class="ce">
     <div class="ce-list">${cols.map(ceRow).join('') || EMPTY_CE}</div>
-    <div class="ce-add"><input type="color" class="ce-h" value="#1d5bbf" aria-label="Pick new color"><input class="ce-n" placeholder="Color name, e.g. Navy" maxlength="30" aria-label="New color name"><button type="button" class="ce-btn">+ Add</button></div>
+    <div class="ce-add"><input type="color" class="ce-h" value="#2874f0" aria-label="Pick new colour"><input class="ce-n" placeholder="Colour name, e.g. Navy" maxlength="30" aria-label="New colour name"><button type="button" class="g ce-btn">+ Add colour</button></div>
     <div class="ce-pre"><span>Quick add:</span>${PRESETS.map(c => `<button type="button" class="ce-p" data-n="${c.n}" data-h="${c.h}" title="${c.n}" style="background:${c.h}"><span class="vh">Add ${c.n}</span></button>`).join('')}</div>
   </div>`;
 }
 
 function readColors(root) {
   if (!root) return [];
-  return normColors([...root.querySelectorAll('.ce-row')].map(r => ({ n: r.querySelector('.ce-rn').value, h: r.querySelector('.ce-rh').value })));
+  return normColors([...root.querySelectorAll('.color-variant-row')].map(r => ({
+    n: r.querySelector('.color-name').value,
+    h: r.querySelector('.color-hex').value,
+    i: [...r.querySelectorAll('.cv-t[data-path]')].map(t => t.dataset.path)
+  })));
 }
 
 function ceAdd(ce, n, h) {
   n = String(n || '').trim().slice(0, 30); h = String(h || '').toLowerCase();
-  if (!n) { toast('Enter a color name'); return false; }
-  if (!HEX.test(h)) { toast('Pick a valid color'); return false; }
-  if (readColors(ce).some(c => c.n.toLowerCase() === n.toLowerCase())) { toast(n + ' is already added'); return false; }
+  if (!n) { toast('Enter a colour name'); return false; }
+  if (!HEX.test(h)) { toast('Pick a valid colour'); return false; }
+  if ([...ce.querySelectorAll('.color-name')].some(i => i.value.trim().toLowerCase() === n.toLowerCase())) { toast(n + ' is already added'); return false; }
   const list = ce.querySelector('.ce-list');
   list.querySelector('.ce-empty')?.remove();
   list.insertAdjacentHTML('beforeend', ceRow({ n, h }));
@@ -230,16 +339,61 @@ function ceAddFromInputs(ce) {
   if (ceAdd(ce, ni.value, ce.querySelector('.ce-h').value)) { ni.value = ''; ni.focus(); }
 }
 
+function addRowFiles(row, files) {
+  const list = pending.get(row) || [];
+  const th = row.querySelector('.cv-th');
+  for (const f of files) {
+    if (th.children.length >= MAX_IMGS) { toast(`Up to ${MAX_IMGS} photos per colour`); break; }
+    if (!/^image\//.test(f.type)) { toast(f.name + ' is not an image'); continue; }
+    if (f.size > MAX_MB * 1048576) { toast(f.name + ` is over ${MAX_MB} MB`); continue; }
+    const url = URL.createObjectURL(f);
+    list.push({ file: f, url });
+    th.insertAdjacentHTML('beforeend', `<div class="cv-t new" data-url="${url}"><img src="${url}" alt=""><button type="button" class="cv-rm" aria-label="Remove new photo">✕</button></div>`);
+  }
+  pending.set(row, list);
+}
+
+// Uploads queued photos for every colour row, then returns colours in the stored {n,h,i} format.
+async function collectColors(ce) {
+  const rows = [...ce.querySelectorAll('.color-variant-row')];
+  for (const row of rows) {
+    for (const item of pending.get(row) || []) {
+      const ext = (item.file.name.split('.').pop() || 'jpg').replace(/[^a-z0-9]/gi, '').slice(0, 5) || 'jpg';
+      const path = `variants/v_${Date.now()}_${Math.random().toString(36).slice(2, 8)}.${ext}`;
+      const { error } = await sb.storage.from('product-images').upload(path, item.file, { contentType: item.file.type });
+      if (error) throw new Error('Photo upload failed: ' + error.message);
+      const t = row.querySelector(`.cv-t[data-url="${item.url}"]`);
+      if (t) { t.dataset.path = path; t.classList.remove('new'); delete t.dataset.url; }
+      URL.revokeObjectURL(item.url);
+    }
+    pending.set(row, []);
+  }
+  return readColors(ce);
+}
+
 document.addEventListener('click', e => {
   const ce = e.target.closest('.ce'); if (!ce) return;
+  const rmT = e.target.closest('.cv-rm');
+  if (rmT) {
+    const t = rmT.closest('.cv-t'), row = t.closest('.color-variant-row');
+    if (t.dataset.url) { pending.set(row, (pending.get(row) || []).filter(x => x.url !== t.dataset.url)); URL.revokeObjectURL(t.dataset.url); }
+    t.remove(); return;
+  }
   const del = e.target.closest('.ce-del');
-  if (del) { del.closest('.ce-row').remove(); if (!ce.querySelector('.ce-row')) ce.querySelector('.ce-list').innerHTML = EMPTY_CE; return; }
+  if (del) { del.closest('.color-variant-row').remove(); if (!ce.querySelector('.color-variant-row')) ce.querySelector('.ce-list').innerHTML = EMPTY_CE; return; }
   const preset = e.target.closest('.ce-p');
   if (preset) { ceAdd(ce, preset.dataset.n, preset.dataset.h); return; }
   if (e.target.closest('.ce-btn')) ceAddFromInputs(ce);
 });
 document.addEventListener('input', e => {
-  if (e.target.classList?.contains('ce-rh')) e.target.parentElement.querySelector('.ce-hex').textContent = e.target.value;
+  if (e.target.classList?.contains('color-hex')) e.target.closest('.cv-top').querySelector('.ce-hex').textContent = e.target.value;
+});
+document.addEventListener('change', e => {
+  if (e.target.classList?.contains('color-images')) { addRowFiles(e.target.closest('.color-variant-row'), e.target.files); e.target.value = ''; }
+  if (e.target.classList?.contains('p-photo')) {
+    const f = e.target.files[0], ph = e.target.closest('.im').querySelector('.ph');
+    if (f) { ph.style.backgroundImage = `url('${URL.createObjectURL(f)}')`; ph.textContent = ''; }
+  }
 });
 document.addEventListener('keydown', e => {
   if (e.key !== 'Enter' || !e.target.classList?.contains('ce-n')) return;
@@ -251,14 +405,34 @@ $('np-colors').innerHTML = ceHtml(DEFAULT_COLORS);
 $('sp').onclick = () => { const p = $('pw'); p.type = p.type === 'password' ? 'text' : 'password'; $('sp').textContent = p.type === 'password' ? 'Show' : 'Hide'; };
 $('bg').onclick = () => $('side').classList.toggle('open');
 
-$('nav').onclick = e => {
-  const b = e.target.closest('button'); if (!b) return;
-  document.querySelectorAll('#nav button').forEach(x => x.classList.remove('on'));
-  b.classList.add('on');
-  ['dash','stock','add','des','shop'].forEach(v => $('v-' + v).classList.toggle('hid', v !== b.dataset.v));
-  $('ttl').textContent = b.textContent.replace(/^[^\w]+/, '');
+function showView(v) {
+  document.querySelectorAll('#nav button').forEach(x => x.classList.toggle('on', x.dataset.v === v));
+  ['dash','stock','add','des','shop'].forEach(x => $('v-' + x).classList.toggle('hid', x !== v));
+  $('ttl').textContent = document.querySelector(`#nav [data-v="${v}"]`).dataset.t;
   $('side').classList.remove('open');
+}
+$('nav').onclick = e => { const b = e.target.closest('button'); if (b) showView(b.dataset.v); };
+
+let filter = 'all';
+function applyFilter() {
+  const q = $('q').value.trim().toLowerCase();
+  let shown = 0;
+  document.querySelectorAll('#plist .pc').forEach(c => {
+    const ok = (filter === 'all' || (filter === 'active' && c.dataset.active === '1') || (filter === 'hidden' && c.dataset.active === '0') || (filter === 'low' && c.dataset.low === '1'))
+      && (!q || c.dataset.q.includes(q));
+    c.classList.toggle('hid', !ok); if (ok) shown++;
+  });
+  const em = $('plist').querySelector('.empty.flt');
+  if (!shown && document.querySelector('#plist .pc')) { if (!em) $('plist').insertAdjacentHTML('beforeend', '<div class="empty flt">No listings match this filter.</div>'); }
+  else em?.remove();
+}
+$('tabs').onclick = e => {
+  const b = e.target.closest('[data-f]'); if (!b) return;
+  filter = b.dataset.f;
+  $('tabs').querySelectorAll('[data-f]').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+  applyFilter();
 };
+$('q').addEventListener('input', () => { if ($('v-stock').classList.contains('hid')) showView('stock'); applyFilter(); });
 
 async function initAuth() {
   const { data: { session } } = await sb.auth.getSession();
@@ -275,6 +449,7 @@ $('li').onclick = async () => {
   if (error) return toast(error.message);
   showApp(data.user);
 };
+$('pw').addEventListener('keydown', e => { if (e.key === 'Enter' && !e.isComposing && e.keyCode !== 229) $('li').click(); });
 
 $('forgot').onclick = async () => {
   const email = $('em').value.trim();
@@ -283,10 +458,7 @@ $('forgot').onclick = async () => {
   toast(error ? error.message : 'Password reset link sent to your email!');
 };
 
-$('out').onclick = async () => {
-  await sb.auth.signOut();
-  location.reload();
-};
+$('out').onclick = async () => { await sb.auth.signOut(); location.reload(); };
 
 async function showApp(user) {
   $('login').classList.add('hid');
@@ -295,58 +467,67 @@ async function showApp(user) {
   await loadAll();
 }
 
-function getImgUrl(path) {
-  if (!path) return '';
-  if (path.startsWith('http')) return path;
-  if (path.startsWith('images/')) return '/' + path;
-  const { data } = sb.storage.from('product-images').getPublicUrl(path);
-  return data.publicUrl;
+function cardHtml(p) {
+  const s = { S:0, M:0, L:0, XL:0, XXL:0, ...(p.stock || {}) };
+  const cols = normColors(p.colors);
+  const img = getImgUrl(p.image || cols.find(c => c.i)?.i[0]);
+  const low = Object.values(s).some(q => Number(q) <= 2);
+  const off = p.mrp > p.price ? Math.round((1 - p.price / p.mrp) * 100) : 0;
+  return `<article class="pc" data-id="${p.id}" data-active="${p.active ? 1 : 0}" data-low="${low ? 1 : 0}" data-q="${escA(((p.name || '') + ' ' + (p.category || '')).toLowerCase())}">
+    <div class="im">
+      <div class="ph" style="${img ? `background-image:url('${escA(img)}')` : ''}">${img ? '' : 'No photo'}</div>
+      <label class="rep">Replace main photo<input type="file" class="p-photo" accept="image/*"></label>
+    </div>
+    <div class="bd">
+      <div class="hd"><input class="p-name" value="${escA(p.name)}" aria-label="Product name" maxlength="80"><span class="tag ${p.active ? 'ok' : 'out'}">${p.active ? 'Active' : 'Hidden'}</span></div>
+      <div class="row">
+        <div><label>Category</label><input class="p-cat" value="${escA(p.category)}" maxlength="40"></div>
+        <div><label>Selling price (₹)</label><input class="p-price" type="number" min="1" value="${Number(p.price) || ''}"></div>
+        <div><label>MRP (₹)</label><input class="p-mrp" type="number" min="1" value="${Number(p.mrp) || ''}"></div>
+      </div>
+      ${off ? `<span class="disc">${off}% off shown to customers</span>` : ''}
+      <div><span class="lbl">Stock per size</span><div class="sz">
+        ${['S','M','L','XL','XXL'].map(sz => `<div><label>${sz}</label><input class="p-sz" data-sz="${sz}" type="number" min="0" value="${Number(s[sz]) || 0}"></div>`).join('')}
+      </div></div>
+      <div><span class="lbl">Colour variants and photos</span>${ceHtml(cols)}</div>
+      <div class="ac">
+        <button class="o" onclick="saveProd(${Number(p.id)}, this)">Save changes</button>
+        <button class="g" onclick="toggleProd(${Number(p.id)}, ${!p.active})">${p.active ? 'Hide from store' : 'Show in store'}</button>
+        <button class="r" onclick="delProd(${Number(p.id)})">Delete</button>
+      </div>
+    </div>
+  </article>`;
 }
 
 async function loadAll() {
-  const { data: prods } = await sb.from('products').select('*').order('sort', { ascending: true });
+  const { data: prods, error: pErr } = await sb.from('products').select('*').order('sort', { ascending: true });
+  if (pErr) toast(pErr.message);
   const products = prods || [];
-  $('st-p').textContent = products.length;
-  let totalStock = 0, alertsHtml = '';
-
-  $('plist').innerHTML = products.map(p => {
-    const s = p.stock || { S:0, M:0, L:0, XL:0, XXL:0 };
-    Object.entries(s).forEach(([sz, q]) => {
-      totalStock += Number(q || 0);
-      if (Number(q) <= 2) alertsHtml += `<div class="li"><span><b>${escA(p.name)}</b> (Size ${sz})</span><span class="tag ${q==0?'out':'low'}">${q==0?'Out of stock':q+' left'}</span></div>`;
+  let totalStock = 0, lowCount = 0, alertsHtml = '';
+  products.forEach(p => {
+    Object.entries(p.stock || {}).forEach(([sz, q]) => {
+      q = Number(q || 0); totalStock += q;
+      if (q <= 2) { lowCount++; alertsHtml += `<div class="li"><span><b>${escA(p.name)}</b> · Size ${escA(sz)}</span><span class="tag ${q === 0 ? 'out' : 'low'}">${q === 0 ? 'Out of stock' : q + ' left'}</span></div>`; }
     });
-    const img = getImgUrl(p.image);
-    return `<div class="pc" data-id="${p.id}">
-      <div class="im" style="background-image:url('${img}')">${img?'':'No Image'}</div>
-      <div class="bd">
-        <div class="hd"><input class="p-name" value="${escA(p.name)}"><span class="tag ${p.active?'ok':'out'}">${p.active?'Active':'Hidden'}</span></div>
-        <div class="two2">
-          <div><label>Price (₹)</label><input class="p-price" type="number" value="${p.price}"></div>
-          <div><label>MRP (₹)</label><input class="p-mrp" type="number" value="${p.mrp}"></div>
-        </div>
-        <div class="sz">
-          ${['S','M','L','XL','XXL'].map(sz => `<div><label>${sz}</label><input class="p-sz" data-sz="${sz}" type="number" value="${s[sz]??0}"></div>`).join('')}
-        </div>
-        <div><label>Colors</label>${ceHtml(normColors(p.colors))}</div>
-        <div class="ac">
-          <button onclick="saveProd(${p.id}, this)">Save</button>
-          <button class="g" onclick="toggleProd(${p.id}, ${!p.active})">${p.active?'Hide':'Show'}</button>
-          <button class="r" onclick="delProd(${p.id})">Delete</button>
-        </div>
-      </div>
-    </div>`;
-  }).join('') || '<p>No products found.</p>';
-
+  });
+  $('st-p').textContent = products.length;
   $('st-s').textContent = totalStock;
-  $('alerts').innerHTML = alertsHtml || '<p class="ok">All sizes are well stocked!</p>';
+  $('st-l').textContent = lowCount;
+  $('alerts').innerHTML = alertsHtml || '<p class="okt">All sizes are well stocked.</p>';
+  $('plist').innerHTML = products.map(cardHtml).join('') || '<div class="empty">No listings yet. Add your first product.</div>';
+  $('n-all').textContent = products.length;
+  $('n-active').textContent = products.filter(p => p.active).length;
+  $('n-hidden').textContent = products.filter(p => !p.active).length;
+  $('n-low').textContent = products.filter(p => Object.values(p.stock || {}).some(q => Number(q) <= 2)).length;
+  applyFilter();
 
   const { data: des } = await sb.from('designs').select('*').order('id', { ascending: false });
   const designs = des || [];
   $('st-d').textContent = designs.length;
   $('dlist').innerHTML = designs.map(d => {
     const img = getImgUrl(d.image || d.url);
-    return `<div class="dc"><img src="${img}" alt=""><p><b>${d.title || d.name || 'Design'}</b></p><button class="r" style="width:calc(100% - 20px)" onclick="delDesign(${d.id})">Delete</button></div>`;
-  }).join('') || '<p>No designs uploaded yet.</p>';
+    return `<div class="dc"><img src="${escA(img)}" alt=""><p><b>${escA(d.title || d.name || 'Design')}</b></p><button class="r" onclick="delDesign(${Number(d.id)})">Delete</button></div>`;
+  }).join('') || '<div class="empty">No designs uploaded yet.</div>';
 
   const { data: sets } = await sb.from('settings').select('*');
   (sets || []).forEach(r => {
@@ -355,66 +536,89 @@ async function loadAll() {
   });
 }
 
+async function uploadMain(file, prefix) {
+  if (!/^image\//.test(file.type)) throw new Error(file.name + ' is not an image');
+  if (file.size > MAX_MB * 1048576) throw new Error(file.name + ` is over ${MAX_MB} MB`);
+  const path = `${prefix}_${Date.now()}_${file.name.replace(/[^a-zA-Z0-9.]/g, '')}`;
+  const { error } = await sb.storage.from('product-images').upload(path, file, { contentType: file.type });
+  if (error) throw new Error(error.message);
+  return path;
+}
+
+function readPrice(price, mrp) {
+  if (!Number.isFinite(price) || price <= 0) return 'Enter a valid selling price';
+  if (mrp && mrp < price) return 'MRP cannot be lower than the selling price';
+  return '';
+}
+
 async function saveProd(id, btn) {
   const card = btn.closest('.pc');
+  const name = card.querySelector('.p-name').value.trim();
+  const price = Number(card.querySelector('.p-price').value), mrp = Number(card.querySelector('.p-mrp').value);
+  if (!name) return toast('Enter a product name');
+  const bad = readPrice(price, mrp); if (bad) return toast(bad);
+  const ce = card.querySelector('.ce');
+  if (!ce.querySelector('.color-variant-row')) return toast('Add at least one colour for this product');
   const stock = {};
-  card.querySelectorAll('.p-sz').forEach(i => stock[i.dataset.sz] = Number(i.value || 0));
-  const colors = readColors(card.querySelector('.ce'));
-  if (!colors.length) return toast('Add at least one color for this t-shirt');
-  btn.disabled = true;
-  const { error } = await sb.from('products').update({
-    name: card.querySelector('.p-name').value.trim(),
-    price: Number(card.querySelector('.p-price').value),
-    mrp: Number(card.querySelector('.p-mrp').value),
-    colors,
-    stock
-  }).eq('id', id);
-  btn.disabled = false;
-  toast(error ? error.message : 'Product updated!');
-  loadAll();
+  card.querySelectorAll('.p-sz').forEach(i => stock[i.dataset.sz] = Math.max(0, Math.floor(Number(i.value || 0))));
+  btn.disabled = true; btn.textContent = 'Saving...';
+  try {
+    const colors = await collectColors(ce);
+    if (!colors.length) throw new Error('Each colour needs a name');
+    const update = { name, category: card.querySelector('.p-cat').value.trim() || 'Custom', price, mrp: mrp || price, colors, stock };
+    const f = card.querySelector('.p-photo').files[0];
+    if (f) update.image = await uploadMain(f, 'prod');
+    const { error } = await sb.from('products').update(update).eq('id', id);
+    if (error) throw new Error(error.message);
+    toast('Listing updated');
+    loadAll();
+  } catch (err) {
+    toast(err.message);
+    btn.disabled = false; btn.textContent = 'Save changes';
+  }
 }
 
 async function toggleProd(id, active) {
   const { error } = await sb.from('products').update({ active }).eq('id', id);
-  toast(error ? error.message : (active ? 'Product visible' : 'Product hidden'));
+  toast(error ? error.message : (active ? 'Listing is now visible' : 'Listing hidden from store'));
   loadAll();
 }
 
 async function delProd(id) {
-  if (!confirm('Delete this product?')) return;
+  if (!confirm('Delete this listing?')) return;
   const { error } = await sb.from('products').delete().eq('id', id);
-  toast(error ? error.message : 'Product deleted');
+  toast(error ? error.message : 'Listing deleted');
   loadAll();
 }
 
 $('np-save').onclick = async () => {
   const name = $('np-name').value.trim();
   const category = $('np-cat').value.trim() || 'Custom';
-  const price = Number($('np-price').value);
-  const mrp = Number($('np-mrp').value);
-  if (!name || !price) return toast('Enter product name and price');
+  const price = Number($('np-price').value), mrp = Number($('np-mrp').value);
+  if (!name) return toast('Enter a product name');
+  const bad = readPrice(price, mrp); if (bad) return toast(bad);
+  const ce = $('np-colors').querySelector('.ce');
+  if (!ce.querySelector('.color-variant-row')) return toast('Add at least one colour for this product');
+  const stock = {};
+  [['S','np-s'],['M','np-m'],['L','np-l'],['XL','np-xl'],['XXL','np-xxl']].forEach(([k, i]) => stock[k] = Math.max(0, Math.floor(Number($(i).value || 0))));
 
-  const colors = readColors($('np-colors'));
-  if (!colors.length) return toast('Add at least one color for this t-shirt');
-  const stock = { S:+$('np-s').value, M:+$('np-m').value, L:+$('np-l').value, XL:+$('np-xl').value, XXL:+$('np-xxl').value };
-  let image = '';
-  const file = $('np-file').files[0];
-
-  $('np-save').disabled = true;
-  if (file) {
-    const path = `prod_${Date.now()}_${file.name.replace(/[^a-zA-Z0-9.]/g,'')}`;
-    const { error: upErr } = await sb.storage.from('product-images').upload(path, file);
-    if (upErr) { $('np-save').disabled = false; return toast(upErr.message); }
-    image = path;
+  const btn = $('np-save');
+  btn.disabled = true; btn.textContent = 'Saving...';
+  try {
+    const colors = await collectColors(ce);
+    if (!colors.length) throw new Error('Each colour needs a name');
+    const file = $('np-file').files[0];
+    const image = file ? await uploadMain(file, 'prod') : (colors.find(c => c.i)?.i[0] || '');
+    const { error } = await sb.from('products').insert([{ name, category, price, mrp: mrp || price, colors, stock, image, active: true }]);
+    if (error) throw new Error(error.message);
+    toast('New listing added');
+    ['np-name', 'np-cat', 'np-price', 'np-mrp', 'np-file'].forEach(i => $(i).value = '');
+    $('np-colors').innerHTML = ceHtml(DEFAULT_COLORS);
+    loadAll();
+  } catch (err) {
+    toast(err.message);
   }
-
-  const { error } = await sb.from('products').insert([{ name, category, price, mrp: mrp || price, colors, stock, image, active: true }]);
-  $('np-save').disabled = false;
-  if (error) return toast(error.message);
-  toast('New product added!');
-  $('np-name').value = ''; $('np-file').value = '';
-  $('np-colors').innerHTML = ceHtml(DEFAULT_COLORS);
-  loadAll();
+  btn.disabled = false; btn.textContent = 'Save listing';
 };
 
 $('nd-save').onclick = async () => {
@@ -422,16 +626,15 @@ $('nd-save').onclick = async () => {
   const file = $('nd-file').files[0];
   if (!file) return toast('Select a design image');
   $('nd-save').disabled = true;
-  const path = `design_${Date.now()}_${file.name.replace(/[^a-zA-Z0-9.]/g,'')}`;
-  const { error: upErr } = await sb.storage.from('product-images').upload(path, file);
-  if (upErr) { $('nd-save').disabled = false; return toast(upErr.message); }
-
-  const { error } = await sb.from('designs').insert([{ title: title || 'Custom Design', image: path }]);
+  try {
+    const path = await uploadMain(file, 'design');
+    const { error } = await sb.from('designs').insert([{ title: title || 'Custom Design', image: path }]);
+    if (error) throw new Error(error.message);
+    toast('Design uploaded');
+    $('nd-title').value = ''; $('nd-file').value = '';
+    loadAll();
+  } catch (err) { toast(err.message); }
   $('nd-save').disabled = false;
-  if (error) return toast(error.message);
-  toast('Design uploaded!');
-  $('nd-title').value = ''; $('nd-file').value = '';
-  loadAll();
 };
 
 async function delDesign(id) {
@@ -442,15 +645,15 @@ async function delDesign(id) {
 }
 
 $('sh-save').onclick = async () => {
+  const wa = $('sh-wa').value.replace(/\D/g, '');
+  if (wa && !/^\d{10,15}$/.test(wa)) return toast('Enter a valid WhatsApp number with country code');
   $('sh-save').disabled = true;
-  await sb.from('settings').upsert([{ key: 'wa', value: $('sh-wa').value.trim() }, { key: 'addr', value: $('sh-addr').value.trim() }]);
+  const { error } = await sb.from('settings').upsert([{ key: 'wa', value: wa }, { key: 'addr', value: $('sh-addr').value.trim() }]);
   $('sh-save').disabled = false;
-  toast('Shop details saved!');
+  toast(error ? error.message : 'Shop details saved');
 };
 
 initAuth();
 </script>
 </body>
 </html>
-
-
