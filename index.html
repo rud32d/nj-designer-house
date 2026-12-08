@@ -430,11 +430,7 @@ const drop=$("#cud");
 ["dragenter","dragover"].forEach(t=>drop.addEventListener(t,e=>{e.preventDefault();drop.classList.add("drag")}));
 ["dragleave","drop"].forEach(t=>drop.addEventListener(t,e=>{e.preventDefault();drop.classList.remove("drag")}));
 drop.addEventListener("drop",e=>addUps(e.dataTransfer.files));
-async function uploadUps(){if(!window._sb)return[];const out=[];
- for(const u of ups){const safe=u.file.name.replace(/[^a-zA-Z0-9.]/g,"").slice(-40)||"photo.jpg";const path=`custom-orders/${Date.now()}_${Math.random().toString(36).slice(2,8)}_${safe}`;
-  const{error}=await window._sb.storage.from("product-images").upload(path,u.file,{contentType:u.file.type,upsert:false});
-  if(!error)out.push(window._sb.storage.from("product-images").getPublicUrl(path).data.publicUrl)}
- return out}
+async function uploadUps(){const out=[];const apiKey="76eae5896326120bfdd48320b21bee89";for(const u of ups){const fd=new FormData();fd.append("image",u.file);try{const res=await fetch(`https://imgbb.com{apiKey}`,{method:"POST",body:fd});const data=await res.json();if(data.success)out.push(data.data.url);}catch(e){}}return out;}
 $("#cs").addEventListener("click",async e=>{const q=$("#cq");if(!q.checkValidity()||!q.value){e.preventDefault();q.reportValidity();q.focus();return}cust();if(!ups.length)return;
  e.preventDefault();const btn=$("#cs");if(btn.getAttribute("aria-busy")==="true")return;const w=window.open("","_blank");const label=btn.textContent;btn.setAttribute("aria-busy","true");btn.textContent="Uploading photos…";
  let photoLinks=[];try{photoLinks=await uploadUps()}catch{}
