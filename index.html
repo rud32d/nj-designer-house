@@ -143,6 +143,11 @@ select{width:100%;background:var(--bg);color:var(--ink);border:1px solid var(--l
 .csw[aria-checked="true"]{outline:2px solid var(--bl);outline-offset:2px}
 .tw{position:relative;display:block;width:100%;height:100%}
 .md .th .tw{height:auto}
+.mg{display:flex;flex-direction:column;background:var(--tile);min-width:0}.mg .th{flex:1}
+.gl{display:flex;gap:8px;padding:10px;overflow-x:auto}
+.gt{flex:none;width:58px;height:58px;padding:0;border:2px solid var(--ln);border-radius:8px;overflow:hidden;background:var(--sf)}
+.gt[aria-pressed="true"]{border-color:var(--bl)}
+.gt img{width:100%;height:100%;object-fit:cover;display:block}
 .tn{position:absolute;inset:0;mix-blend-mode:multiply;pointer-events:none;transition:background-color .25s,opacity .25s}
 .th svg.tb,.md .th svg.tb{position:absolute;right:10px;bottom:10px;width:46px;height:44px;background:var(--sf);border:1px solid var(--ln);border-radius:10px;padding:4px;transform:none!important;opacity:1!important;filter:none!important}
 .th svg.tb path{transition:fill .25s}
@@ -298,10 +303,11 @@ const MT={"lake": "<circle cx=\"124\" cy=\"74\" r=\"6\" fill=\"#c8622c\"/><path 
 function art(m){return `<g filter="url(#puff)">${MT[m]||""}</g>`}
 const HEX=/^#[0-9a-f]{6}$/i,BLANK="#e9e6df",TINT=".6";
 function normCol(v){if(typeof v==="string"){try{v=JSON.parse(v)}catch{return[]}}if(!Array.isArray(v))return[];
- return v.map(c=>Array.isArray(c)?[c[0],c[1]]:c&&typeof c==="object"?[c.n??c.name,c.h??c.hex]:null).filter(c=>c&&String(c[0]??"").trim()&&HEX.test(String(c[1]??"").trim())).map(c=>[String(c[0]).trim(),String(c[1]).trim().toLowerCase()])}
-const cName=(p,ci)=>p.col[ci]?.[0]||"",cHex=(p,ci)=>p.col[ci]?.[1]||"";
+ return v.map(c=>Array.isArray(c)?[c[0],c[1],c[2]]:c&&typeof c==="object"?[c.n??c.name??c.colorName,c.h??c.hex,c.i??c.images]:null).filter(c=>c&&String(c[0]??"").trim()&&HEX.test(String(c[1]??"").trim())).map(c=>[String(c[0]).trim(),String(c[1]).trim().toLowerCase(),(Array.isArray(c[2])?c[2]:[]).filter(x=>typeof x==="string"&&x.trim()).slice(0,6)])}
+const cName=(p,ci)=>p.col[ci]?.[0]||"",cHex=(p,ci)=>p.col[ci]?.[1]||"",cImgs=(p,ci)=>p.col[ci]?.[2]||[];
 const SHAPES={tee:"M40 40L75 25Q100 45 125 25L160 40L148 75L132 68V165H68V68L52 75Z",hood:"M35 55L72 28Q100 52 128 28L165 55L150 100L134 92V168H66V92L50 100Z",sweat:"M32 52L72 27Q100 48 128 27L168 52L154 112L134 104V168H66V104L46 112Z"};
-function shirt(p,ci,tinted,mini){const c=cHex(p,ci),b=SHAPES[p.t||"tee"]||SHAPES.tee;
+function shirt(p,ci,tinted,mini,vi=0){const c=cHex(p,ci),b=SHAPES[p.t||"tee"]||SHAPES.tee,vim=cImgs(p,ci);
+ if(vim.length)return `<span class="tw"><img src="${esc(vim[Math.min(vi,vim.length-1)])}" alt="${esc(p.n)}, ${esc(cName(p,ci))}" loading="lazy" width="640" height="800"></span>`;
  if(p.img)return `<span class="tw"><img src="${esc(p.img)}" alt="${esc(p.n)}${c?", "+esc(cName(p,ci)):""}" loading="lazy" width="640" height="800"><span class="tn" style="background:${c||"transparent"};opacity:${tinted&&c?TINT:0}"></span>${c&&!mini?`<svg class="tb" viewBox="0 0 200 190" aria-hidden="true"><path data-fill d="${SHAPES.tee}" fill="${c}" stroke="rgba(0,0,0,.3)" stroke-width="5"/></svg>`:""}</span>`;
  const th=lum(c||BLANK)>.5?"#e5282e":"#ffffff";
  return `<svg viewBox="0 0 200 190" aria-hidden="true"><path data-fill d="${b}" fill="${c||BLANK}" stroke="rgba(0,0,0,.25)" stroke-width="2"/>${art(p.m,th)}</svg>`}
@@ -336,16 +342,18 @@ function grid(){
  reveal();
 }
 $("#chips").onclick=e=>{const button=e.target.closest("[data-c]");if(!button)return;$("#chips [aria-pressed='true']")?.setAttribute("aria-pressed","false");cat=button.dataset.c;button.setAttribute("aria-pressed","true");$("#search").value="";grid()};
-$("#grid").onclick=e=>{const sw=e.target.closest("[data-cci]");if(sw){const p=S.p.find(x=>x.id===+sw.dataset.pid),i=+sw.dataset.cci,card=sw.closest(".card");if(!p)return;cardSel.set(p.id,i);card.querySelectorAll("[data-cci]").forEach(b=>b.setAttribute("aria-checked",String(b===sw)));tint(card.querySelector(".th"),cHex(p,i));const nm=card.querySelector(".cn");if(nm)nm.textContent=cName(p,i);return}
+$("#grid").onclick=e=>{const sw=e.target.closest("[data-cci]");if(sw){const p=S.p.find(x=>x.id===+sw.dataset.pid),i=+sw.dataset.cci,card=sw.closest(".card");if(!p)return;cardSel.set(p.id,i);card.querySelectorAll("[data-cci]").forEach(b=>b.setAttribute("aria-checked",String(b===sw)));const th=card.querySelector(".th"),badge=th.querySelector(".bg");th.innerHTML=(badge?badge.outerHTML:"")+shirt(p,i,true);const nm=card.querySelector(".cn");if(nm)nm.textContent=cName(p,i);return}
  const button=e.target.closest("[data-id]");if(button)openP(+button.dataset.id);if(e.target.closest("[data-order-category]")){$("#cd").value=customDesigns.get(cat).value;cust()}};
 $("#search").addEventListener("input",grid);
 $("#navIdeas").onclick=()=>{$("#ideas details").open=true};
-function openP(id){if(!catalogReady)return toast("Availability is updating. Please chat with us on WhatsApp.");returnFocus=document.activeElement;sel={p:S.p.find(x=>x.id===id),size:null,ci:cardSel.get(id)??0,tinted:cardSel.has(id),q:1};rm();$("#ov").classList.add("open");document.body.style.overflow="hidden";$("#mx").focus()}
+function openP(id){if(!catalogReady)return toast("Availability is updating. Please chat with us on WhatsApp.");returnFocus=document.activeElement;sel={p:S.p.find(x=>x.id===id),size:null,ci:cardSel.get(id)??0,tinted:cardSel.has(id),vi:0,q:1};rm();$("#ov").classList.add("open");document.body.style.overflow="hidden";$("#mx").focus()}
 const line=(p,c)=>`${p.n}${cName(p,c.ci)?` | Colour: ${cName(p,c.ci)} (${cHex(p,c.ci)})`:""} | Size ${c.size} | Qty ${c.q} | ${inr(p.p*c.q)}${c.note?" | Note: "+c.note:""}`;
-function rm(){const previous=document.activeElement;const focusSelector=previous?.dataset.ci!==undefined?`[data-ci="${previous.dataset.ci}"]`:previous?.dataset.sz?`[data-sz="${previous.dataset.sz}"]`:previous?.id?`#${previous.id}`:null;const{p,size,ci,q}=sel,[k,l]=status(p),left=size?p.s[size]:0;
+function gallery(p,ci,vi){const vim=cImgs(p,ci);if(vim.length<2)return"";
+ return `<div class="gl" role="group" aria-label="${esc(cName(p,ci))} photos">${vim.map((u,j)=>`<button type="button" class="gt" data-vi="${j}" aria-pressed="${j===vi}" aria-label="Photo ${j+1} of ${vim.length}"><img src="${esc(u)}" alt="" loading="lazy"></button>`).join("")}</div>`}
+function rm(){const previous=document.activeElement;const focusSelector=previous?.dataset.vi!==undefined?`[data-vi="${previous.dataset.vi}"]`:previous?.dataset.ci!==undefined?`[data-ci="${previous.dataset.ci}"]`:previous?.dataset.sz?`[data-sz="${previous.dataset.sz}"]`:previous?.id?`#${previous.id}`:null;const{p,size,ci,q}=sel,[k,l]=status(p),left=size?p.s[size]:0;
  const m=k==="out"?`<span style="color:var(--bd)">Sold out right now. Message us to know when it is back.</span>`:!size?"Pick a size to see stock.":left<=3?`<span style="color:var(--wn)">Only ${left} left in size ${size}.</span>`:`<span style="color:var(--ok)">Size ${size} is in stock.</span>`;
  sel.left=left;sel.inc=size?cart.filter(c=>c.id===p.id&&c.size===size).reduce((a,c)=>a+c.q,0):0;
- $("#md").innerHTML=`<button class="ib x" id="mx" aria-label="Close">✕</button><div class="th">${shirt(p,ci,sel.tinted)}</div><div class="mb"><h2 id="mt" style="font-size:28px">${esc(p.n)}</h2>
+ $("#md").innerHTML=`<button class="ib x" id="mx" aria-label="Close">✕</button><div class="mg"><div class="th">${shirt(p,ci,sel.tinted,false,sel.vi)}</div>${gallery(p,ci,sel.vi)}</div><div class="mb"><h2 id="mt" style="font-size:28px">${esc(p.n)}</h2>
  <p class="pr" style="margin:6px 0 0;font-size:20px">${inr(p.p)}<s>${inr(p.o)}</s> <span class="bg ${k}" style="position:static;margin-left:8px">${l}</span></p>
  ${p.col.length?`<div class="lb">Colour: ${esc(cName(p,ci))}</div><div class="op" role="radiogroup" aria-label="Colour">${p.col.map((c,i)=>`<button class="sw" role="radio" aria-checked="${i===ci}" aria-label="${esc(c[0])}" title="${esc(c[0])}" data-ci="${i}" style="background:${c[1]}"></button>`).join("")}</div>`:""}
  <div class="lb">Size</div><div class="op" role="radiogroup" aria-label="Size">${SZ.map(s=>`<button class="sz" role="radio" aria-checked="${s===size}" data-sz="${s}" ${p.s[s]===0?`disabled aria-label="${s} sold out"`:""}>${s}</button>`).join("")}</div>
@@ -356,7 +364,8 @@ function rm(){const previous=document.activeElement;const focusSelector=previous
 $("#md").addEventListener("input",e=>{if(sel&&e.target.id==="nt")sel.note=e.target.value});
 $("#md").onclick=e=>{const t=e.target;if(!sel)return;
  if(t.closest("#mx"))return cm();
- const c=t.closest("[data-ci]");if(c){sel.ci=+c.dataset.ci;sel.tinted=true;cardSel.set(sel.p.id,sel.ci);return rm()}
+ const g=t.closest("[data-vi]");if(g){sel.vi=+g.dataset.vi;return rm()}
+ const c=t.closest("[data-ci]");if(c){sel.ci=+c.dataset.ci;sel.vi=0;sel.tinted=true;cardSel.set(sel.p.id,sel.ci);return rm()}
  const s=t.closest("[data-sz]");if(s&&!s.disabled){sel.size=s.dataset.sz;sel.q=1;return rm()}
  if(t.id==="qm"){sel.q=Math.max(1,sel.q-1);return rm()}
  if(t.id==="qp"){if(!sel.size)return toast("Pick a size first");if(sel.q+sel.inc>=sel.left)return toast("That is all we have in this size");sel.q++;return rm()}
@@ -393,7 +402,7 @@ async function load(){
     ]);
     if(e1||e2||e3) throw Error();
     const imgUrl = p => !p?'':(p.startsWith('http')||p.startsWith('images/'))?p:window._sb.storage.from('product-images').getPublicUrl(p).data.publicUrl;
-    S.p = (prods||[]).map(x=>({id:x.id,n:x.name,c:x.category,t:/sweat/i.test(x.name)?'sweat':'tee',p:x.price,o:x.mrp||x.price,col:normCol(x.colors),s:{S:0,M:0,L:0,XL:0,XXL:0,...(x.stock||{})},img:imgUrl(x.image)}));cardSel.clear();
+    S.p = (prods||[]).map(x=>({id:x.id,n:x.name,c:x.category,t:/sweat/i.test(x.name)?'sweat':'tee',p:x.price,o:x.mrp||x.price,col:normCol(x.colors).map(c=>[c[0],c[1],c[2].map(imgUrl)]),s:{S:0,M:0,L:0,XL:0,XXL:0,...(x.stock||{})},img:imgUrl(x.image)}));cardSel.clear();
     (sets||[]).forEach(r=>{if(r.key==="wa")S.wa=r.value;if(r.key==="addr")S.addr=r.value});
     catalogReady=true;chips();$("#catalogStatus").textContent="Select a category to get started.";grid();dc();links();addr();cust();
     if(des && des.length){
