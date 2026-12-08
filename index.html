@@ -431,7 +431,7 @@ const drop=$("#cud");
 ["dragleave","drop"].forEach(t=>drop.addEventListener(t,e=>{e.preventDefault();drop.classList.remove("drag")}));
 drop.addEventListener("drop",e=>addUps(e.dataTransfer.files));
 async function uploadUps(){if(!window._sb)return[];const out=[];
- for(const u of ups){const safe=u.file.name.replace(/[^a-zA-Z0-9.]/g,"").slice(-40)||"photo.jpg";const path=`customer-uploads/${Date.now()}_${Math.random().toString(36).slice(2,8)}_${safe}`;
+ for(const u of ups){const safe=u.file.name.replace(/[^a-zA-Z0-9.]/g,"").slice(-40)||"photo.jpg";const path=`custom-orders/${Date.now()}_${Math.random().toString(36).slice(2,8)}_${safe}`;
   const{error}=await window._sb.storage.from("product-images").upload(path,u.file,{contentType:u.file.type,upsert:false});
   if(!error)out.push(window._sb.storage.from("product-images").getPublicUrl(path).data.publicUrl)}
  return out}
